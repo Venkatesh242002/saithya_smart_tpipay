@@ -9,6 +9,7 @@ import 'package:lekra/controllers/dashboard_controller.dart';
 import 'package:lekra/views/screens/auth_screens/password_update_screen.dart/password_update_screen.dart';
 import 'package:lekra/views/screens/dashboard/dashboard_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_screen.dart';
+import 'package:lekra/views/screens/dashboard/wallet/wallet_enter_pin_screen/wallet_enter_pin_screen.dart';
 import 'package:pinput/pinput.dart';
 import '../../../../services/constants.dart';
 import '../../../../services/theme.dart';
@@ -130,12 +131,16 @@ class _OTPVerificationState extends State<OTPVerification> {
     }
     if (widget.isVerificationPhone) {
       Get.find<AuthController>()
-          .registerVerifyOtp(otp: _pinController.text.trim(), phone: widget.phone)
+          .registerVerifyOtp(
+              otp: _pinController.text.trim(), phone: widget.phone)
           .then((value) {
         if (value.isSuccess) {
           showToast(message: value.message, typeCheck: value.isSuccess);
           Get.find<DashBoardController>().dashPage = 0;
-          navigate(context: context, page: const DashboardScreen(), isRemoveUntil: true);
+          navigate(
+              context: context,
+              page: const DashboardScreen(),
+              isRemoveUntil: true);
         } else {
           showToast(message: value.message, typeCheck: value.isSuccess);
         }
@@ -165,7 +170,7 @@ class _OTPVerificationState extends State<OTPVerification> {
           if (widget.isForResetPin) {
             navigate(
                 context: context,
-                page: const WalletCreatePinScreen(
+                page: const WalletEnterPinScreen(
                   isForResetPin: true,
                 ));
             return;
@@ -232,7 +237,8 @@ class _OTPVerificationState extends State<OTPVerification> {
                       },
                       borderRadius: BorderRadius.circular(20),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 7),
                         decoration: BoxDecoration(
                           color: Colors.indigo.shade50,
                           borderRadius: BorderRadius.circular(20),
@@ -241,7 +247,8 @@ class _OTPVerificationState extends State<OTPVerification> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.mark_email_read_rounded, size: 16, color: primaryColor),
+                            const Icon(Icons.mark_email_read_rounded,
+                                size: 16, color: primaryColor),
                             const SizedBox(width: 6),
                             Text(
                               "OTP: $otp • Tap to fill",

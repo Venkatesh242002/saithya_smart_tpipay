@@ -14,6 +14,7 @@ import 'package:lekra/views/pay_section/mobile_recharge/mobile_recharge_select_n
 import 'package:lekra/views/screens/auth_screens/forget_password/opt_verification_screen.dart';
 import 'package:lekra/views/screens/dashboard/dashboard_screen.dart';
 import 'package:lekra/views/screens/dashboard/account_screen/account_screen.dart';
+import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_confirm_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/widget/back_key_cell.dart';
 import 'package:lekra/views/screens/dashboard/wallet/widget/key_cell.dart';
@@ -172,8 +173,7 @@ class _WalletEnterPinScreenState extends State<WalletEnterPinScreen>
       if (value.isSuccess) {
         Get.find<WalletController>().fetchWallet();
         showToast(
-            message:
-                "Congratulations! Your order has been placed successfully",
+            message: "Congratulations! Your order has been placed successfully",
             typeCheck: value.isSuccess);
 
         navigate(context: context, page: const OrderConfirmedScreen());
@@ -361,8 +361,12 @@ class _WalletEnterPinScreenState extends State<WalletEnterPinScreen>
                               duration: const Duration(milliseconds: 160),
                               opacity: isComplete ? 1.0 : 0.6,
                               child: ProfileButton(
-                                  title: _isSubmitting ? "Processing..." : "Continue",
-                                  onPressed: (isComplete && !_isSubmitting) ? onTap : null,
+                                  title: _isSubmitting
+                                      ? "Processing..."
+                                      : "Continue",
+                                  onPressed: (isComplete && !_isSubmitting)
+                                      ? onTap
+                                      : null,
                                   color: primaryColor)),
                         );
                       },

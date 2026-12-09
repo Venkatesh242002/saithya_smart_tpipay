@@ -19,7 +19,7 @@ class WalletCreatePinComfirmScreen extends StatefulWidget {
   @override
   State<WalletCreatePinComfirmScreen> createState() =>
       _WalletCreatePinComfirmScreenState();
-}   
+}
 
 class _WalletCreatePinComfirmScreenState
     extends State<WalletCreatePinComfirmScreen>
@@ -83,7 +83,7 @@ class _WalletCreatePinComfirmScreenState
         final isComplete = walletController.createWalletPinConfirm.length == 6;
         return Scaffold(
           backgroundColor: Colors.white,
-          appBar:  CustomAppbarBackButton(),
+          appBar: CustomAppbarBackButton(),
           body: SafeArea(
             child: Padding(
               padding: AppConstants.screenPadding,

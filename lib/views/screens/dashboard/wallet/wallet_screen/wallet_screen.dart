@@ -8,6 +8,7 @@ import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
 import 'package:lekra/views/base/shimmer.dart';
 import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_screen.dart';
+import 'package:lekra/views/screens/dashboard/wallet/wallet_enter_pin_screen/wallet_enter_pin_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/components/profile-balalnce_section.dart';
 import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/components/row_of_search_add_fund_section.dart';
 import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/components/transaction_container.dart';
@@ -38,7 +39,7 @@ class _WalletScreenState extends State<WalletScreen> {
           });
         } else {
           Get.find<WalletController>().updatePage(const WalletScreen());
-          navigate(context: context, page: const WalletCreatePinScreen());
+          navigate(context: context, page: const WalletEnterPinScreen());
         }
       });
       Get.find<WalletController>().walletSearchController.clear();
@@ -94,7 +95,7 @@ class _WalletScreenState extends State<WalletScreen> {
               onPressed: () {
                 navigate(
                   context: context,
-                  page: const WalletCreatePinScreen(isForResetPin: true),
+                  page: const WalletEnterPinScreen(isForResetPin: true),
                 );
               },
               icon: const Icon(Icons.lock_reset, size: 16, color: primaryColor),
@@ -133,8 +134,10 @@ class _WalletScreenState extends State<WalletScreen> {
                           children: [
                             Text(
                               "Recent Transactions",
-                              style:
-                                  Helper(context).textTheme.titleSmall?.copyWith(),
+                              style: Helper(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(),
                             ),
                           ],
                         ),
@@ -263,10 +266,14 @@ class _WalletScreenState extends State<WalletScreen> {
   List<TransactionModel> _filterList(List<TransactionModel> list) {
     if (selectedTxFilter == 'all') return list;
     if (selectedTxFilter == 'credit') {
-      return list.where((tx) => (tx.type ?? '').toLowerCase() == 'credit').toList();
+      return list
+          .where((tx) => (tx.type ?? '').toLowerCase() == 'credit')
+          .toList();
     }
     if (selectedTxFilter == 'debit') {
-      return list.where((tx) => (tx.type ?? '').toLowerCase() == 'debit').toList();
+      return list
+          .where((tx) => (tx.type ?? '').toLowerCase() == 'debit')
+          .toList();
     }
     if (selectedTxFilter == 'subscription') {
       return list.where((tx) {
