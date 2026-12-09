@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:get/get.dart';
 import 'package:lekra/controllers/dashboard_controller.dart';
@@ -171,42 +170,48 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                                 });
                               },
                               onAnimationEnd: () {
+                                if (!mounted || _hasSpun) return;
                                 final rewardsController =
                                     Get.find<RewardsController>();
-                                final idx = _lastFocusedIndex;
-                                if (idx == null) return;
 
-                                // Lock any further spins
+                                final idx = _lastFocusedIndex;
+
+                                if (idx == null ||
+                                    idx < 0 ||
+                                    idx >= data.length) {
+                                  return;
+                                }
+
+                                final winner = data[idx];
+
                                 setState(() {
                                   _hasSpun = true;
                                   _displayedWinnerIndex = idx;
                                   _resultVersion++;
                                 });
-
                                 // Save winner in controller
-                                rewardsController
-                                    .setWinSpinWheelModel(data[idx]);
+                                rewardsController.setWinSpinWheelModel(winner);
 
                                 // Optional: persist spin result, show toast
-                                rewardsController
-                                    .postCreateScratchCard()
-                                    .then((value) {
-                                  if (value.isSuccess) {
-                                    showToast(
-                                        message: value.message,
-                                        typeCheck: value.isSuccess);
-                                    Get.find<DashBoardController>().dashPage =
-                                        2;
-                                    navigate(
-                                        isRemoveUntil: true,
-                                        context: context,
-                                        page: const DashboardScreen());
-                                  } else {
-                                    showToast(
-                                        message: value.message,
-                                        typeCheck: value.isSuccess);
-                                  }
-                                });
+                                // rewardsController
+                                //     .postCreateScratchCard()
+                                //     .then((value) {
+                                //   if (value.isSuccess) {
+                                //     showToast(
+                                //         message: value.message,
+                                //         typeCheck: value.isSuccess);
+                                //     Get.find<DashBoardController>().dashPage =
+                                //         2;
+                                //     navigate(
+                                //         isRemoveUntil: true,
+                                //         context: context,
+                                //         page: const DashboardScreen());
+                                //   } else {
+                                //     showToast(
+                                //         message: value.message,
+                                //         typeCheck: value.isSuccess);
+                                //   }
+                                // });
 
                                 // Navigate to Order screen with the prize
                                 final prize =
@@ -228,7 +233,7 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                                   child: Center(
                                     child: Text(
                                       // a few leading spaces to offset from pointer
-                                      "            ${item.offerName ?? ''}",
+                                      "            ${item.label ?? ''}",
                                       textAlign: TextAlign.center,
                                       maxLines: 2,
                                       style: const TextStyle(
@@ -292,7 +297,7 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                                 rc.winSpinWheelModel == null)
                             ? const SizedBox(key: ValueKey('empty'), height: 24)
                             : Text(
-                                '🎉 You won: ${rc.winSpinWheelModel?.offerName ?? ""}',
+                                '🎉 You won: ${rc.winSpinWheelModel?.label ?? ""}',
                                 key: ValueKey('res-$_resultVersion'),
                                 style: const TextStyle(
                                   fontSize: 18,
@@ -310,8 +315,8 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                         duration: const Duration(milliseconds: 400),
                         child: rewardsController.winSpinWheelModel != null
                             ? Container(
-                                key: ValueKey(rewardsController
-                                    .winSpinWheelModel?.offerName),
+                                key: ValueKey(
+                                    rewardsController.winSpinWheelModel?.label),
                                 width: 263,
                                 height: 69,
                                 alignment: Alignment.center,
@@ -342,7 +347,7 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'You won: ${rewardsController.winSpinWheelModel?.offerName}',
+                                      'You won: ${rewardsController.winSpinWheelModel?.label}',
                                       style: Helper(context)
                                           .textTheme
                                           .bodySmall

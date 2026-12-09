@@ -151,7 +151,8 @@ class RewardsController extends GetxController implements GetxService {
       if (response.body is Map && response.body['status'] == true) {
         responseModel = ResponseModel(
           true,
-          response.body['message'] ?? "Points converted to Cashback Wallet successfully!",
+          response.body['message'] ??
+              "Points converted to Cashback Wallet successfully!",
         );
         await fetchScratchCard();
         await fetchRewardsWallerHistory();
@@ -161,7 +162,9 @@ class RewardsController extends GetxController implements GetxService {
       } else {
         responseModel = ResponseModel(
           false,
-          response.body?['message'] ?? response.body?['error'] ?? "Failed to convert points.",
+          response.body?['message'] ??
+              response.body?['error'] ??
+              "Failed to convert points.",
         );
       }
     } catch (e) {
@@ -177,7 +180,9 @@ class RewardsController extends GetxController implements GetxService {
   List<SpinWheelModel> spinWheelList = [];
   Future<ResponseModel> fetchSpinWheel() async {
     log('----------- fetchSpinWheel Called() -------------');
+
     ResponseModel responseModel = ResponseModel(false, "Unknown error");
+
     isLoading = true;
     update();
 
@@ -190,74 +195,88 @@ class RewardsController extends GetxController implements GetxService {
         spinWheelList = (response.body['data'] as List)
             .map((e) => SpinWheelModel.fromJson(e))
             .toList();
-        winSpinWheelModel = null;
+
+        resetSpinResult();
+
         responseModel = ResponseModel(
-            true, response.body['message'] ?? "Success fetch fetchSpinWheel");
-        log("spinWheelList  : ${spinWheelList.length}");
-
-        Get.find<AuthController>().fetchUserProfile();
+          true,
+          response.body['message'] ?? "Success fetch spin wheel",
+        );
       } else {
-        log("spinWheelList  else : ${spinWheelList.length}");
-
         responseModel = ResponseModel(
           false,
-          response.body['error'] ?? "Something went wrong fetchSpinWheel()",
+          response.body['error'] ?? "Something went wrong",
         );
       }
     } catch (e) {
       responseModel = ResponseModel(false, "Catch");
       log("****** Error ****** $e", name: "fetchSpinWheel");
+    } finally {
+      isLoading = false;
+      update();
     }
 
-    isLoading = false;
-    update();
     return responseModel;
   }
 
   SpinWheelModel? winSpinWheelModel;
+
+// Spin completion status
+  bool isSpinCompleted = false;
+
   void setWinSpinWheelModel(SpinWheelModel? value) {
     winSpinWheelModel = value;
+    isSpinCompleted = value != null;
+
     update();
   }
 
-  Future<ResponseModel> postCreateScratchCard() async {
-    log('----------- postCreateScratchCard Called() -------------');
-    ResponseModel responseModel = ResponseModel(false, "Unknown error");
-    isLoading = true;
+// Reset spin state when starting a new spin session.
+  void resetSpinResult() {
+    winSpinWheelModel = null;
+    isSpinCompleted = false;
+
     update();
-
-    try {
-      Map<String, dynamic> data = {
-        "value": winSpinWheelModel?.offerValue ?? "",
-        "type": winSpinWheelModel?.type ?? "",
-      };
-      Response response =
-          await rewardRepo.postCreateScratchCard(data: FormData(data));
-
-      if (response.statusCode == 200 && response.body['status'] == true) {
-        // spinWheelList = (response.body['data'] as List)
-        //     .map((e) => SpinWheelModel.fromJson(e))
-        //     .toList();
-        // winSpinWheelModel = null;
-        responseModel = ResponseModel(
-            true, response.body['message'] ?? "Success postCreateScratchCard");
-        // log("spinWheelList  : ${spinWheelList.length}");
-      } else {
-        // log("spinWheelList  else : ${spinWheelList.length}");
-
-        responseModel = ResponseModel(
-          false,
-          response.body['error'] ??
-              "Something went wrong postCreateScratchCard()",
-        );
-      }
-    } catch (e) {
-      responseModel = ResponseModel(false, "Catch");
-      log("****** Error ****** $e", name: "postCreateScratchCard");
-    }
-
-    isLoading = false;
-    update();
-    return responseModel;
   }
+
+  // Future<ResponseModel> postCreateScratchCard() async {
+  //   log('----------- postCreateScratchCard Called() -------------');
+  //   ResponseModel responseModel = ResponseModel(false, "Unknown error");
+  //   isLoading = true;
+  //   update();
+
+  //   try {
+  //     // Map<String, dynamic> data = {
+  //     //   "value": winSpinWheelModel?.offerValue ?? "",
+  //     //   "type": winSpinWheelModel?.type ?? "",
+  //     // };
+  //     Response response =
+  //         await rewardRepo.postCreateScratchCard(data: FormData(data));
+
+  //     if (response.statusCode == 200 && response.body['status'] == true) {
+  //       // spinWheelList = (response.body['data'] as List)
+  //       //     .map((e) => SpinWheelModel.fromJson(e))
+  //       //     .toList();
+  //       // winSpinWheelModel = null;
+  //       responseModel = ResponseModel(
+  //           true, response.body['message'] ?? "Success postCreateScratchCard");
+  //       // log("spinWheelList  : ${spinWheelList.length}");
+  //     } else {
+  //       // log("spinWheelList  else : ${spinWheelList.length}");
+
+  //       responseModel = ResponseModel(
+  //         false,
+  //         response.body['error'] ??
+  //             "Something went wrong postCreateScratchCard()",
+  //       );
+  //     }
+  //   } catch (e) {
+  //     responseModel = ResponseModel(false, "Catch");
+  //     log("****** Error ****** $e", name: "postCreateScratchCard");
+  //   }
+
+  //   isLoading = false;
+  //   update();
+  //   return responseModel;
+  // }
 }
