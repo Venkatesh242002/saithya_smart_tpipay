@@ -29,6 +29,12 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AuthController>(builder: (authController) {
+      final genderOptions = authController.genderList ?? <String>[];
+
+      final selectedGender = authController.gender?.trim().isNotEmpty == true &&
+              genderOptions.contains(authController.gender)
+          ? authController.gender
+          : null;
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Form(
@@ -144,13 +150,15 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                   ),
                   const SizedBox(height: 12),
                   CustomDropDownList<String>(
-                    value: authController.gender,
-                    items: authController.genderList ?? [],
+                    heading: "Select a Gender",
+                    value: selectedGender,
+                    items: genderOptions,
                     hintText: "Gender",
                     hintStyle: Helper(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: greyBillText),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: greyBillText,
+                        ),
                     bgColor: white,
                     borderColor: black,
                     validator: (value) {
@@ -246,9 +254,11 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                   ),
                   const SizedBox(height: 20),
                   InkWell(
-                    onTap: () => navigate(context: context, page: const AddressScreen()),
+                    onTap: () =>
+                        navigate(context: context, page: const AddressScreen()),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
                         color: white,
                         borderRadius: BorderRadius.circular(12),
@@ -256,7 +266,8 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.location_on_outlined, color: primaryColor, size: 22),
+                          Icon(Icons.location_on_outlined,
+                              color: primaryColor, size: 22),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -264,22 +275,29 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                               children: [
                                 Text(
                                   "Delivery & Saved Addresses",
-                                  style: Helper(context).textTheme.bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
-                                  ),
+                                  style: Helper(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
                                 ),
                                 Text(
                                   "Add or manage your delivery locations",
-                                  style: Helper(context).textTheme.bodySmall?.copyWith(
-                                    color: greyAccountText,
-                                    fontSize: 11,
-                                  ),
+                                  style: Helper(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: greyAccountText,
+                                        fontSize: 11,
+                                      ),
                                 ),
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_ios_sharp, color: greyAccountText, size: 14),
+                          const Icon(Icons.arrow_forward_ios_sharp,
+                              color: greyAccountText, size: 14),
                         ],
                       ),
                     ),
@@ -303,13 +321,17 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                                 color: primaryColor.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Icon(Icons.campaign_outlined, color: primaryColor, size: 20),
+                              child: const Icon(Icons.campaign_outlined,
+                                  color: primaryColor, size: 20),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 "Marketing & Promotional Consent",
-                                style: Helper(context).textTheme.bodyMedium?.copyWith(
+                                style: Helper(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 13,
                                     ),
@@ -332,23 +354,29 @@ class _ProfileEditFormSectionState extends State<ProfileEditFormSection> {
                           activeColor: primaryColor,
                           title: const Text(
                             "Promotional Updates (SMS, Email, WhatsApp)",
-                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                            style: TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 13),
                           ),
                           subtitle: Text(
-                            (authController.userModel?.marketingConsent ?? false)
+                            (authController.userModel?.marketingConsent ??
+                                    false)
                                 ? "Status: Opted-In (Active)"
                                 : "Status: Withdrawn / Opted-Out",
                             style: TextStyle(
                               fontSize: 11,
-                              color: (authController.userModel?.marketingConsent ?? false)
-                                  ? const Color(0xFF16A34A)
-                                  : const Color(0xFFDC2626),
+                              color:
+                                  (authController.userModel?.marketingConsent ??
+                                          false)
+                                      ? const Color(0xFF16A34A)
+                                      : const Color(0xFFDC2626),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          value: authController.userModel?.marketingConsent ?? false,
+                          value: authController.userModel?.marketingConsent ??
+                              false,
                           onChanged: (val) async {
-                            final res = await authController.updateMarketingConsent(val);
+                            final res = await authController
+                                .updateMarketingConsent(val);
                             showToast(
                               message: res.message,
                               typeCheck: res.isSuccess,

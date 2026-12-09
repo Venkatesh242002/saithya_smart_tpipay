@@ -60,7 +60,10 @@ class CustomDropDownList<T> extends StatelessWidget {
               fontWeight: FontWeight.w400,
               color: greyText,
             );
+    final matchingValues =
+        value == null ? 0 : items.where((item) => item == value).length;
 
+    final safeValue = matchingValues == 1 ? value : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -90,7 +93,7 @@ class CustomDropDownList<T> extends StatelessWidget {
         ],
         DropdownButtonFormField<T>(
           isExpanded: true,
-          initialValue: value,
+          initialValue: safeValue,
           style: textStyle,
           dropdownColor: white,
           elevation: 2,
