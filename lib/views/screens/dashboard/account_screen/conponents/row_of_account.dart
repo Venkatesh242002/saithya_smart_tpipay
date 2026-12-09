@@ -531,17 +531,13 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                   const Icon(Icons.chevron_right_rounded, color: Colors.grey),
               onTap: () {
                 Navigator.pop(ctx);
-                Get.find<AuthController>()
-                    .generateOtp(mobile: mobile)
-                    .then((val) {
-                  navigate(
-                    context: context,
-                    page: OTPVerification(
-                      phone: mobile,
-                      isUpdatePassword: true,
-                    ),
-                  );
-                });
+                navigate(
+                  context: context,
+                  page: OTPVerification(
+                    phone: mobile,
+                    isUpdatePassword: true,
+                  ),
+                );
               },
             ),
             const Divider(height: 16),
@@ -569,17 +565,14 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                   const Icon(Icons.chevron_right_rounded, color: Colors.grey),
               onTap: () {
                 Navigator.pop(ctx);
-                Get.find<AuthController>()
-                    .generateOtp(mobile: mobile)
-                    .then((val) {
-                  navigate(
-                    context: context,
-                    page: OTPVerification(
-                      phone: mobile,
-                      isForResetPin: true,
-                    ),
-                  );
-                });
+
+                navigate(
+                  context: context,
+                  page: OTPVerification(
+                    phone: mobile,
+                    isForResetPin: true,
+                  ),
+                );
               },
             ),
           ],
