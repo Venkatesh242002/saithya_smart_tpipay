@@ -13,8 +13,10 @@ class SaathiyaPayBar extends StatelessWidget {
 
   Future<void> _openWhatsApp() async {
     const String phone = "919876543210";
-    const String message = "Hello Sathiya Pay Support, I need assistance with my account.";
-    final Uri url = Uri.parse("https://wa.me/$phone?text=${Uri.encodeComponent(message)}");
+    const String message =
+        "Hello Sathiya Pay Support, I need assistance with my account.";
+    final Uri url =
+        Uri.parse("https://wa.me/$phone?text=${Uri.encodeComponent(message)}");
     try {
       if (await canLaunchUrl(url)) {
         await launchUrl(url, mode: LaunchMode.externalApplication);
@@ -59,138 +61,117 @@ class SaathiyaPayBar extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Saathiya Pay + Balance
-                    InkWell(
-                      onTap: () => navigate(context: context, page: const WalletScreen()),
-                      borderRadius: BorderRadius.circular(10),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(7),
-                            decoration: BoxDecoration(
-                              color: Colors.amber.shade400,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.bolt_rounded,
-                              color: Color(0xFF1E1B4B),
-                              size: 18,
-                            ),
-                          ),
-                          const SizedBox(width: 9),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                "Saathiya Pay",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 14,
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                              Row(
-                                children: [
-                                  Text(
-                                    "₹${walletBalance.toStringAsFixed(2)}",
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF065F46),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Text(
-                                      "Cashback: ₹${cashbackBalance.toStringAsFixed(2)}",
-                                      style: const TextStyle(
-                                        color: Color(0xFFA7F3D0),
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 10,
-                                      ),
-                                    ),
-                                  ),
-                                  if (coins > 0) ...[
-                                    const SizedBox(width: 4),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFB45309),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Text(
-                                        "Coins: $coins",
-                                        style: const TextStyle(
-                                          color: Color(0xFFFEF3C7),
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 10,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                  const SizedBox(width: 4),
-                                  Icon(
-                                    Icons.arrow_forward_ios_rounded,
-                                    color: Colors.amber.shade300,
-                                    size: 10,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Join Prime or Active VIP Badge
-                    InkWell(
-                      onTap: () => navigate(
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => navigate(
                           context: context,
-                          page: const SubscriptionCategoryPlan()),
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: isPrime
-                              ? const LinearGradient(
-                                  colors: [Color(0xFFF59E0B), Color(0xFFD97706)])
-                              : LinearGradient(
-                                  colors: [
-                                    Colors.white.withOpacity(0.18),
-                                    Colors.white.withOpacity(0.08),
-                                  ],
-                                ),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: isPrime
-                                ? Colors.amber.shade300
-                                : Colors.amber.shade400,
-                            width: 1.2,
-                          ),
+                          page: const WalletScreen(),
                         ),
+                        borderRadius: BorderRadius.circular(10),
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.workspace_premium_rounded,
-                              color: isPrime ? Colors.white : Colors.amber.shade300,
-                              size: 16,
+                            Container(
+                              padding: const EdgeInsets.all(7),
+                              decoration: BoxDecoration(
+                                color: Colors.amber.shade400,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.bolt_rounded,
+                                color: Color(0xFF1E1B4B),
+                                size: 18,
+                              ),
                             ),
-                            const SizedBox(width: 5),
-                            Text(
-                              isPrime ? "Prime VIP Active" : "Join Prime",
-                              style: TextStyle(
-                                color: isPrime ? Colors.white : Colors.amber.shade300,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 11,
+                            const SizedBox(width: 9),
+                            Expanded(
+                              child: Column(
+                                // crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      const Expanded(
+                                        child: Text(
+                                          "Sathiya Pay",
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w800,
+                                            fontSize: 14,
+                                            letterSpacing: 0.3,
+                                          ),
+                                        ),
+                                      ),
+                                      VIPBadge(isPrime: isPrime),
+                                    ],
+                                  ),
+                                  sizedBoxHeight(height: 6),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        "₹${walletBalance.toStringAsFixed(2)}",
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Flexible(
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 5,
+                                            vertical: 1,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFF065F46),
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                          ),
+                                          child: Text(
+                                            "Cashback: ₹${cashbackBalance.toStringAsFixed(2)}",
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
+                                            style: const TextStyle(
+                                              color: Color(0xFFA7F3D0),
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 10,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      if (coins > 0) ...[
+                                        const SizedBox(width: 4),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 5,
+                                            vertical: 1,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFB45309),
+                                            borderRadius:
+                                                BorderRadius.circular(4),
+                                          ),
+                                          child: Text(
+                                            "Coins: $coins",
+                                            style: const TextStyle(
+                                              color: Color(0xFFFEF3C7),
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 10,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        color: Colors.amber.shade300,
+                                        size: 10,
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -200,12 +181,12 @@ class SaathiyaPayBar extends StatelessWidget {
                   ],
                 ),
               ),
-
               const Divider(color: Colors.white12, height: 1, thickness: 1),
 
               // Bottom 4 Quick Action Pills
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -313,6 +294,61 @@ class SaathiyaPayBar extends StatelessWidget {
                 color: Colors.white,
                 fontSize: 10.5,
                 fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class VIPBadge extends StatelessWidget {
+  const VIPBadge({
+    super.key,
+    required this.isPrime,
+  });
+
+  final bool isPrime;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () =>
+          navigate(context: context, page: const SubscriptionCategoryPlan()),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          gradient: isPrime
+              ? const LinearGradient(
+                  colors: [Color(0xFFF59E0B), Color(0xFFD97706)])
+              : LinearGradient(
+                  colors: [
+                    Colors.white.withOpacity(0.18),
+                    Colors.white.withOpacity(0.08),
+                  ],
+                ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isPrime ? Colors.amber.shade300 : Colors.amber.shade400,
+            width: 1.2,
+          ),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.workspace_premium_rounded,
+              color: isPrime ? Colors.white : Colors.amber.shade300,
+              size: 16,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              isPrime ? "Prime VIP Active" : "Join Prime",
+              style: TextStyle(
+                color: isPrime ? Colors.white : Colors.amber.shade300,
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
               ),
             ),
           ],
