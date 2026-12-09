@@ -43,18 +43,22 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
 
         final plan = subscriptionController.selectSubscription;
         final hasDiscount = plan?.hasDiscount ?? false;
-        final deliveryCount = (plan?.freeDeliveryCount != null && plan!.freeDeliveryCount! > 0)
-            ? plan.freeDeliveryCount!
-            : 3;
-        final maxSubsidy = (plan?.maxShippingSubsidy != null && plan!.maxShippingSubsidy! > 0)
-            ? plan.maxShippingSubsidy!
-            : 40.0;
-        final minOrder = (plan?.minOrderValue != null && plan!.minOrderValue! > 0)
-            ? plan.minOrderValue!
-            : 199.0;
-        final giftWallet = (plan?.giftWalletAmount != null && plan!.giftWalletAmount! > 0)
-            ? plan.giftWalletAmount!
-            : 25.0;
+        final deliveryCount =
+            (plan?.freeDeliveryCount != null && plan!.freeDeliveryCount! > 0)
+                ? plan.freeDeliveryCount!
+                : 3;
+        final maxSubsidy =
+            (plan?.maxShippingSubsidy != null && plan!.maxShippingSubsidy! > 0)
+                ? plan.maxShippingSubsidy!
+                : 40.0;
+        final minOrder =
+            (plan?.minOrderValue != null && plan!.minOrderValue! > 0)
+                ? plan.minOrderValue!
+                : 199.0;
+        final giftWallet =
+            (plan?.giftWalletAmount != null && plan!.giftWalletAmount! > 0)
+                ? plan.giftWalletAmount!
+                : 25.0;
 
         List<String> features = plan?.features ?? [];
         if (features.isEmpty) {
@@ -137,7 +141,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFDCFCE7),
                                     borderRadius: BorderRadius.circular(6),
@@ -166,7 +171,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                               ),
                               children: [
                                 TextSpan(
-                                  text: " / ${plan?.validityLabel ?? '365 Days (1 Year)'}",
+                                  text:
+                                      " / ${plan?.validityLabel ?? '365 Days (1 Year)'}",
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 14,
@@ -176,14 +182,17 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                               ],
                             ),
                           ),
-                          if (plan?.packageValue != null && plan!.packageValue! > 0) ...[
+                          if (plan?.packageValue != null &&
+                              plan!.packageValue! > 0) ...[
                             const SizedBox(height: 4),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFEFF6FF),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0xFFBFDBFE)),
+                                border:
+                                    Border.all(color: const Color(0xFFBFDBFE)),
                               ),
                               child: Text(
                                 "Package Value: ₹${plan.packageValue!.toStringAsFixed(2)}",
@@ -197,23 +206,29 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                           ],
                           const SizedBox(height: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
                               color: const Color(0xFFF0FDF4),
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0xFFBBF7D0)),
+                              border:
+                                  Border.all(color: const Color(0xFFBBF7D0)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.receipt_long_outlined, size: 14, color: Color(0xFF15803D)),
+                                const Icon(Icons.receipt_long_outlined,
+                                    size: 14, color: Color(0xFF15803D)),
                                 const SizedBox(width: 4),
-                                Text(
-                                  "All Prices inclusive of GST • Instant GST Invoice provided",
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.green.shade800,
+                                Expanded(
+                                  child: Text(
+                                    "All Prices inclusive of GST • Instant GST Invoice provided",
+                                    overflow: TextOverflow.clip,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.green.shade800,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -238,7 +253,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                         children: [
                           const Row(
                             children: [
-                              Icon(Icons.workspace_premium_rounded, size: 16, color: Color(0xFFD97706)),
+                              Icon(Icons.workspace_premium_rounded,
+                                  size: 16, color: Color(0xFFD97706)),
                               SizedBox(width: 6),
                               Text(
                                 "MEMBER PERKS INCLUDED",
@@ -254,7 +270,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                           const SizedBox(height: 10),
                           Row(
                             children: [
-                              const Icon(Icons.local_shipping_outlined, size: 18, color: Color(0xFF4F46E5)),
+                              const Icon(Icons.local_shipping_outlined,
+                                  size: 18, color: Color(0xFF4F46E5)),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -271,7 +288,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              const Icon(Icons.card_giftcard_rounded, size: 18, color: Color(0xFF059669)),
+                              const Icon(Icons.card_giftcard_rounded,
+                                  size: 18, color: Color(0xFF059669)),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -285,11 +303,13 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                               ),
                             ],
                           ),
-                          if (plan?.scratchCardValue != null && plan!.scratchCardValue! > 0) ...[
+                          if (plan?.scratchCardValue != null &&
+                              plan!.scratchCardValue! > 0) ...[
                             const SizedBox(height: 8),
                             Row(
                               children: [
-                                const Icon(Icons.confirmation_number_outlined, size: 18, color: Color(0xFFD97706)),
+                                const Icon(Icons.confirmation_number_outlined,
+                                    size: 18, color: Color(0xFFD97706)),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
@@ -308,7 +328,8 @@ class _SubscriptionDetailsScreenState extends State<SubscriptionDetailsScreen> {
                             const SizedBox(height: 8),
                             const Row(
                               children: [
-                                Icon(Icons.local_shipping_rounded, size: 18, color: Color(0xFF059669)),
+                                Icon(Icons.local_shipping_rounded,
+                                    size: 18, color: Color(0xFF059669)),
                                 SizedBox(width: 8),
                                 Expanded(
                                   child: Text(

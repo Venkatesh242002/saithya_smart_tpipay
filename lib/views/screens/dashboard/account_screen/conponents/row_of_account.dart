@@ -43,7 +43,8 @@ class RowOfAccount extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: (rowOfAccountModel.iconBgColor ?? primaryColor).withValues(
+                        color: (rowOfAccountModel.iconBgColor ?? primaryColor)
+                            .withValues(
                           alpha: 0.09,
                         ),
                       ),
@@ -128,7 +129,8 @@ void _showDeleteAccountDialog(BuildContext context) {
       bool isSubmitting = false;
       return StatefulBuilder(builder: (context, setState) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
           contentPadding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
           title: Row(
@@ -178,7 +180,8 @@ void _showDeleteAccountDialog(BuildContext context) {
                   ),
                   child: const Text(
                     "Notice: Active memberships, unused wallet balance, reward points, and scratch cards will be permanently forfeited. This action cannot be undone.",
-                    style: TextStyle(fontSize: 11, color: Color(0xFF9F1239), height: 1.4),
+                    style: TextStyle(
+                        fontSize: 11, color: Color(0xFF9F1239), height: 1.4),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -195,11 +198,12 @@ void _showDeleteAccountDialog(BuildContext context) {
                 TextField(
                   controller: credentialController,
                   obscureText: true,
-                  keyboardType: hasPin ? TextInputType.number : TextInputType.text,
+                  keyboardType:
+                      hasPin ? TextInputType.number : TextInputType.text,
                   decoration: InputDecoration(
                     hintText: hasPin ? "PIN or Password" : "Password",
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 12),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10)),
                   ),
@@ -215,8 +219,8 @@ void _showDeleteAccountDialog(BuildContext context) {
                   maxLines: 2,
                   decoration: InputDecoration(
                     hintText: "Optional reason",
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 10),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10)),
                   ),
@@ -226,7 +230,8 @@ void _showDeleteAccountDialog(BuildContext context) {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: isSubmitting ? null : () => Navigator.pop(ctx),
+                        onPressed:
+                            isSubmitting ? null : () => Navigator.pop(ctx),
                         style: OutlinedButton.styleFrom(
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10)),
@@ -261,7 +266,8 @@ void _showDeleteAccountDialog(BuildContext context) {
                                 setState(() => isSubmitting = true);
 
                                 final auth = Get.find<AuthController>();
-                                final isPin = RegExp(r'^\d{4,6}$').hasMatch(cred);
+                                final isPin =
+                                    RegExp(r'^\d{4,6}$').hasMatch(cred);
 
                                 final res = await auth.deleteAccount(
                                   pin: isPin ? cred : null,
@@ -274,8 +280,7 @@ void _showDeleteAccountDialog(BuildContext context) {
                                 if (res.isSuccess) {
                                   Navigator.pop(ctx);
                                   showToast(
-                                      message: res.message,
-                                      typeCheck: true);
+                                      message: res.message, typeCheck: true);
                                   navigate(
                                     context: context,
                                     page: const LoginScreen(),
@@ -333,7 +338,8 @@ void _showLanguageBottomSheet(BuildContext context) {
               const SizedBox(height: 16),
               ListTile(
                 leading: const Icon(Icons.language, color: primaryColor),
-                title: const Text("English (Default)", style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text("English (Default)",
+                    style: TextStyle(fontWeight: FontWeight.w600)),
                 trailing: const Icon(Icons.check_circle, color: primaryColor),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -344,7 +350,8 @@ void _showLanguageBottomSheet(BuildContext context) {
               const Divider(),
               ListTile(
                 leading: const Icon(Icons.translate, color: primaryColor),
-                title: const Text("हिन्दी (Hindi)", style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text("हिन्दी (Hindi)",
+                    style: TextStyle(fontWeight: FontWeight.w600)),
                 trailing: const Icon(Icons.circle_outlined, color: Colors.grey),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -391,28 +398,41 @@ void _showNotificationBottomSheet(BuildContext context) {
                 const SizedBox(height: 16),
                 SwitchListTile(
                   activeColor: primaryColor,
-                  title: const Text("Push Notifications", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                  subtitle: const Text("Receive recharge, transaction & wallet updates", style: TextStyle(fontSize: 12)),
+                  title: const Text("Push Notifications",
+                      style:
+                          TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                  subtitle: const Text(
+                      "Receive recharge, transaction & wallet updates",
+                      style: TextStyle(fontSize: 12)),
                   value: pushEnabled,
                   onChanged: (val) => setModalState(() => pushEnabled = val),
                 ),
                 SwitchListTile(
                   activeColor: primaryColor,
-                  title: const Text("Order & Delivery Alerts", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                  subtitle: const Text("Real-time updates about your shopping orders", style: TextStyle(fontSize: 12)),
+                  title: const Text("Order & Delivery Alerts",
+                      style:
+                          TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                  subtitle: const Text(
+                      "Real-time updates about your shopping orders",
+                      style: TextStyle(fontSize: 12)),
                   value: orderAlerts,
                   onChanged: (val) => setModalState(() => orderAlerts = val),
                 ),
                 SwitchListTile(
                   activeColor: primaryColor,
-                  title: const Text("Promotional Updates (SMS, Email, WhatsApp)", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                  title: const Text(
+                      "Promotional Updates (SMS, Email, WhatsApp)",
+                      style:
+                          TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
                   subtitle: Text(
                     promoOffers
                         ? "Consent Active: Receiving offers & discounts"
                         : "Consent Withdrawn: No promotional updates",
                     style: TextStyle(
                       fontSize: 12,
-                      color: promoOffers ? const Color(0xFF16A34A) : const Color(0xFFDC2626),
+                      color: promoOffers
+                          ? const Color(0xFF16A34A)
+                          : const Color(0xFFDC2626),
                     ),
                   ),
                   value: promoOffers,
@@ -427,17 +447,21 @@ void _showNotificationBottomSheet(BuildContext context) {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryColor,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                     onPressed: () {
                       Navigator.pop(ctx);
                       showToast(
-                        message: "Your preferences have been saved successfully.",
+                        message:
+                            "Your preferences have been saved successfully.",
                         typeCheck: true,
                       );
                     },
-                    child: const Text("Save Preferences", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                    child: const Text("Save Preferences",
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],
@@ -453,7 +477,8 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (ctx) {
       final mobile = Get.find<AuthController>().userModel?.mobile ?? "";
       return Padding(
@@ -466,7 +491,9 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2)),
               ),
             ),
             const SizedBox(height: 16),
@@ -489,7 +516,8 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                   color: const Color(0xFF4F46E5).withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.lock_reset_rounded, color: Color(0xFF4F46E5), size: 22),
+                child: const Icon(Icons.lock_reset_rounded,
+                    color: Color(0xFF4F46E5), size: 22),
               ),
               title: const Text(
                 "Reset Login Password (OTP)",
@@ -499,10 +527,13 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                 "Send OTP to registered mobile to set a new login password",
                 style: TextStyle(fontSize: 11, color: Colors.black54),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded, color: Colors.grey),
+              trailing:
+                  const Icon(Icons.chevron_right_rounded, color: Colors.grey),
               onTap: () {
                 Navigator.pop(ctx);
-                Get.find<AuthController>().generateOtp(mobile: mobile).then((val) {
+                Get.find<AuthController>()
+                    .generateOtp(mobile: mobile)
+                    .then((val) {
                   navigate(
                     context: context,
                     page: OTPVerification(
@@ -523,7 +554,8 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                   color: const Color(0xFF0D9488).withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.pin_rounded, color: Color(0xFF0D9488), size: 22),
+                child: const Icon(Icons.pin_rounded,
+                    color: Color(0xFF0D9488), size: 22),
               ),
               title: const Text(
                 "Reset Wallet PIN (OTP)",
@@ -533,10 +565,13 @@ void _showPasswordPinResetBottomSheet(BuildContext context) {
                 "Send OTP to registered mobile to create or reset your 6-digit Wallet PIN",
                 style: TextStyle(fontSize: 11, color: Colors.black54),
               ),
-              trailing: const Icon(Icons.chevron_right_rounded, color: Colors.grey),
+              trailing:
+                  const Icon(Icons.chevron_right_rounded, color: Colors.grey),
               onTap: () {
                 Navigator.pop(ctx);
-                Get.find<AuthController>().generateOtp(mobile: mobile).then((val) {
+                Get.find<AuthController>()
+                    .generateOtp(mobile: mobile)
+                    .then((val) {
                   navigate(
                     context: context,
                     page: OTPVerification(
@@ -596,7 +631,8 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         }
         if (params.isNotEmpty) {
           final uri = Uri.parse(targetUrl);
-          final newQuery = Map<String, dynamic>.from(uri.queryParameters)..addAll(params);
+          final newQuery = Map<String, dynamic>.from(uri.queryParameters)
+            ..addAll(params);
           targetUrl = uri.replace(queryParameters: newQuery).toString();
         }
       }
@@ -660,15 +696,15 @@ List<RowOfAccountModel> rowOfAccountModelList = [
       _showPasswordPinResetBottomSheet(context);
     },
   ),
-  RowOfAccountModel(
-    title: "Update wallet Password",
-    subTitle: "Reset wallet PIN via OTP verification",
-    icon: Assets.svgsWalletPassword,
-    isSvgIcon: true,
-    onTap: (context) {
-      _showPasswordPinResetBottomSheet(context);
-    },
-  ),
+  // RowOfAccountModel(
+  //   title: "Update wallet Password",
+  //   subTitle: "Reset wallet PIN via OTP verification",
+  //   icon: Assets.svgsWalletPassword,
+  //   isSvgIcon: true,
+  //   onTap: (context) {
+  //     _showPasswordPinResetBottomSheet(context);
+  //   },
+  // ),
   RowOfAccountModel(
     title: "Help & Support",
     icon: Assets.svgsHelpSupport,
@@ -705,7 +741,8 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         shape: BoxShape.circle,
         color: const Color(0xFF16A34A).withValues(alpha: 0.1),
       ),
-      child: const Icon(Icons.assignment_return_outlined, size: 20, color: Color(0xFF16A34A)),
+      child: const Icon(Icons.assignment_return_outlined,
+          size: 20, color: Color(0xFF16A34A)),
     ),
     onTap: (context) {
       navigate(context: context, page: const RefundPolicyScreen());
@@ -723,7 +760,8 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         shape: BoxShape.circle,
         color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
       ),
-      child: const Icon(Icons.local_shipping_outlined, size: 20, color: Color(0xFF4F46E5)),
+      child: const Icon(Icons.local_shipping_outlined,
+          size: 20, color: Color(0xFF4F46E5)),
     ),
     onTap: (context) {
       navigate(context: context, page: const ShippingPolicyScreen());
@@ -741,7 +779,8 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         shape: BoxShape.circle,
         color: const Color(0xFFD97706).withValues(alpha: 0.1),
       ),
-      child: const Icon(Icons.gavel_rounded, size: 20, color: Color(0xFFD97706)),
+      child:
+          const Icon(Icons.gavel_rounded, size: 20, color: Color(0xFFD97706)),
     ),
     onTap: (context) {
       navigate(context: context, page: const GrievanceOfficerScreen());
@@ -776,7 +815,8 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         shape: BoxShape.circle,
         color: const Color(0xFFDC2626).withValues(alpha: 0.1),
       ),
-      child: const Icon(Icons.delete_forever_rounded, size: 20, color: Color(0xFFDC2626)),
+      child: const Icon(Icons.delete_forever_rounded,
+          size: 20, color: Color(0xFFDC2626)),
     ),
     onTap: (context) {
       _showDeleteAccountDialog(context);
