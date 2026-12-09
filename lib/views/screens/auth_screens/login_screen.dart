@@ -64,7 +64,8 @@ class _LoginScreenState extends State<LoginScreen> {
               navigate(
                 context: context,
                 page: OTPVerification(
-                  phone: (authController.userPhoneNumber != null && authController.userPhoneNumber!.isNotEmpty)
+                  phone: (authController.userPhoneNumber != null &&
+                          authController.userPhoneNumber!.isNotEmpty)
                       ? authController.userPhoneNumber!
                       : authController.emailController.text.trim(),
                   isVerificationPhone: true,
@@ -249,14 +250,17 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: RichText(
                             textAlign: TextAlign.center,
                             text: TextSpan(
-                              style:
-                                  Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        color: Colors.grey.shade600,
-                                        fontSize: 12,
-                                      ),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 12,
+                                  ),
                               children: [
                                 const TextSpan(
-                                  text: "By clicking continue, you agree to our ",
+                                  text:
+                                      "By clicking continue, you agree to our ",
                                 ),
                                 TextSpan(
                                   text: "Terms & Conditions",
@@ -268,7 +272,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ..onTap = () {
                                       navigate(
                                           context: context,
-                                          page: const TermsAndConditionScreen());
+                                          page:
+                                              const TermsAndConditionScreen());
                                     },
                                 ),
                                 const TextSpan(
