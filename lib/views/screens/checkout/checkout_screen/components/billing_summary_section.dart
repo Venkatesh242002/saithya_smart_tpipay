@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lekra/controllers/order_controlller.dart';
 import 'package:lekra/controllers/product_controller.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
-import 'package:lekra/views/base/shimmer.dart';
 import 'package:lekra/views/screens/checkout/checkout_screen/components/row_billing_text.dart';
 
 class BillingSummarySection extends StatelessWidget {
@@ -32,34 +30,57 @@ class BillingSummarySection extends StatelessWidget {
             label: "Subtotal",
             price: productController.cardModel?.subtotalFormat ?? "",
           ),
-          productController.cardModel?.discountFormat != null ||
-                  productController.cardModel?.discountFormat != "0.00"
+          // Discount list
+          (double.tryParse(
+                        productController.cardModel?.productDiscount ?? "0.00",
+                      ) ??
+                      0.0) >
+                  0
               ? RowBillingText(
                   label: "Discount",
-                  price: productController.cardModel?.discountFormat ?? "",
+                  price:
+                      "-${productController.cardModel?.discountFormat ?? ""}",
                 )
-              : const SizedBox(),
-          productController.cardModel?.couponDiscount != "0.00"
+              : const SizedBox.shrink(),
+
+          //
+          (double.tryParse(
+                        productController.cardModel?.membershipDiscount ??
+                            "0.00",
+                      ) ??
+                      0.0) >
+                  0
+              ? RowBillingText(
+                  label: "Membership Discount",
+                  price:
+                      "-${productController.cardModel?.membershipDiscountFormat ?? ""}",
+                )
+              : const SizedBox.shrink(),
+          //
+          (double.tryParse(
+                        productController.cardModel?.rewardDiscount ?? "0.00",
+                      ) ??
+                      0.0) >
+                  0
+              ? RowBillingText(
+                  label: "Reward Discount",
+                  price:
+                      "-${productController.cardModel?.rewardDiscountFormat ?? ""}",
+                )
+              : const SizedBox.shrink(),
+//
+          (double.tryParse(productController.cardModel?.couponDiscount ??
+                          "0.00") ??
+                      0.0) >
+                  0
               ? RowBillingText(
                   label:
                       "Coupon Discount  ${productController.cardModel?.couponValue}",
                   price:
-                      productController.cardModel?.couponDiscountFormat ?? "",
+                      "-${productController.cardModel?.couponDiscountFormat ?? ""}",
                 )
               : const SizedBox(),
-          GetBuilder<OrderController>(builder: (orderController) {
-            return orderController.userRewordCoinsState
-                ? CustomShimmer(
-                    isLoading: orderController.isLoading,
-                    child: RowBillingText(
-                      label: "Reward Coin",
-                      price:
-                          productController.cardModel?.rewardDiscountFormat ??
-                              "",
-                    ),
-                  )
-                : const SizedBox();
-          }),
+
           const Divider(
             color: grey,
           ),

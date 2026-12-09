@@ -28,11 +28,23 @@ class OrderSummarySection extends StatelessWidget {
                 title: "Subtotal",
                 price: productController.cardModel?.subtotalFormat ?? ""),
             const SizedBox(height: 16),
-            RowOfPrice(
-              title: "Discount",
-              price: productController.cardModel?.discountFormat ?? "0.0",
-            ),
-            const SizedBox(height: 16),
+            (double.tryParse(
+                          productController.cardModel?.productDiscount ??
+                              "0.00",
+                        ) ??
+                        0.0) >
+                    0
+                ? Column(
+                    children: [
+                      RowOfPrice(
+                        title: "Discount",
+                        price: productController.cardModel?.discountFormat ??
+                            "0.0",
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                  )
+                : const SizedBox.shrink(),
             RowOfPrice(
                 title: "Total Amount",
                 price: productController.cardModel?.totalPriceFormat ?? ""),
