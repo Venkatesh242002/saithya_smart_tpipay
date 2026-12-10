@@ -14,6 +14,7 @@ import 'package:lekra/views/screens/widget/custom_appbar/custom_appbar_back_butt
 
 class WalletCreatePinComfirmScreen extends StatefulWidget {
   final bool isForResetPin;
+
   const WalletCreatePinComfirmScreen({super.key, this.isForResetPin = false});
 
   @override
@@ -198,7 +199,7 @@ class _WalletCreatePinComfirmScreenState
                                       .then((value) {
                                     if (value.isSuccess) {
                                       Get.find<DashBoardController>().dashPage =
-                                          1;
+                                          0;
                                       navigate(
                                           isRemoveUntil: true,
                                           context: context,

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lekra/controllers/dashboard_controller.dart';
@@ -6,15 +8,23 @@ import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
 import 'package:lekra/views/base/custom_image.dart';
 import 'package:lekra/views/screens/dashboard/account_screen/account_screen.dart';
+import 'package:lekra/views/screens/dashboard/dashboard_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_confirm_screen.dart';
 import 'package:lekra/views/screens/dashboard/wallet/widget/back_key_cell.dart';
 import 'package:lekra/views/screens/dashboard/wallet/widget/key_cell.dart';
 import 'package:lekra/views/screens/widget/custom_appbar/custom_appbar_back_button.dart';
 
-class WalletCreatePinScreen extends StatelessWidget {
+class WalletCreatePinScreen extends StatefulWidget {
   final bool isForResetPin;
-  const WalletCreatePinScreen({super.key, this.isForResetPin = false});
+  final bool firstTimeSetPin;
+  const WalletCreatePinScreen(
+      {super.key, this.isForResetPin = false, this.firstTimeSetPin = false});
 
+  @override
+  State<WalletCreatePinScreen> createState() => _WalletCreatePinScreenState();
+}
+
+class _WalletCreatePinScreenState extends State<WalletCreatePinScreen> {
   void onKeyPress(String value, WalletController walletController) {
     if (value == 'back') {
       if (walletController.createWalletPin.isNotEmpty) {
@@ -29,6 +39,12 @@ class WalletCreatePinScreen extends StatelessWidget {
   }
 
   @override
+  void initState() {
+    super.initState();
+    log("firstTimeSetPin : ${widget.firstTimeSetPin}");
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GetBuilder<WalletController>(
       builder: (walletController) {
@@ -37,11 +53,13 @@ class WalletCreatePinScreen extends StatelessWidget {
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, result) async {
+            navigate(
+                context: context, page: DashboardScreen(), isRemoveUntil: true);
             Get.find<DashBoardController>().dashPage = 0;
           },
           child: Scaffold(
             backgroundColor: Colors.white,
-            appBar: CustomAppbarBackButton(),
+            appBar: widget.firstTimeSetPin ? null : CustomAppbarBackButton(),
             body: SafeArea(
               child: Padding(
                 padding: AppConstants.screenPadding,
@@ -56,7 +74,11 @@ class WalletCreatePinScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      isForResetPin ? "Reset Your PIN" : "Create Your PIN",
+                      widget.isForResetPin
+                          ? "Reset Your Wallet PIN"
+                          : "Create Your Wallet PIN",
+                      overflow: TextOverflow.clip,
+                      textAlign: TextAlign.center,
                       style: Helper(context)
                           .textTheme
                           .titleMedium
@@ -64,7 +86,7 @@ class WalletCreatePinScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      isForResetPin
+                      widget.isForResetPin
                           ? "Enter your New PIN to reset."
                           : "This PIN secures your wallet and transactions.",
                       style: Helper(context).textTheme.bodyMedium?.copyWith(
@@ -138,7 +160,7 @@ class WalletCreatePinScreen extends StatelessWidget {
                           ? navigate(
                               context: context,
                               page: WalletCreatePinComfirmScreen(
-                                isForResetPin: isForResetPin,
+                                isForResetPin: widget.isForResetPin,
                               ),
                             )
                           : null,
