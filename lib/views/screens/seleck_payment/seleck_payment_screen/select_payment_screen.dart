@@ -79,12 +79,13 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                                         widget.isMemberShipPayment,
                                   ));
                             },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: CustomShimmer(
-                                    isLoading: walletController.isLoading,
+                            child: CustomShimmer(
+                              isLoading: walletController.isLoading,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -104,16 +105,24 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                                             Text(
                                               "Main Wallet Balance: ",
                                               overflow: TextOverflow.clip,
-                                              style: Helper(context).textTheme.displaySmall?.copyWith(
+                                              style: Helper(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(
                                                     fontSize: 14,
                                                     color: greyLight,
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                             ),
                                             Text(
-                                              walletController.walletModel?.walletBalance ?? "₹0.00",
+                                              walletController.walletModel
+                                                      ?.walletBalance ??
+                                                  "₹0.00",
                                               overflow: TextOverflow.clip,
-                                              style: Helper(context).textTheme.displaySmall?.copyWith(
+                                              style: Helper(context)
+                                                  .textTheme
+                                                  .displaySmall
+                                                  ?.copyWith(
                                                     fontSize: 14,
                                                     color: primaryColor,
                                                     fontWeight: FontWeight.bold,
@@ -124,9 +133,9 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                                       ],
                                     ),
                                   ),
-                                ),
-                                const Icon(Icons.arrow_forward_ios_rounded)
-                              ],
+                                  const Icon(Icons.arrow_forward_ios_rounded)
+                                ],
+                              ),
                             ),
                           );
                         }),
