@@ -35,7 +35,13 @@ class CheckBoxOfOrderUserReward extends StatelessWidget {
                     value: orderController.userRewordCoinsState,
                     onChanged: (value) {
                       orderController.updateRewordCoinsState(value: value);
-                      productController.fetchCard(isUserRewardCoin: value);
+                      orderController.applyCoins().then((val) {
+                        if (val.isSuccess) {
+                          productController.fetchCard(
+                              isUserRewardCoin:
+                                  orderController.userRewordCoinsState);
+                        }
+                      });
                     }),
                 Text(
                   "You can user 10% Coins",

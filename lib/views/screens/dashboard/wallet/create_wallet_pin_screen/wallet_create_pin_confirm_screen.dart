@@ -199,7 +199,7 @@ class _WalletCreatePinComfirmScreenState
                                       .then((value) {
                                     if (value.isSuccess) {
                                       Get.find<DashBoardController>().dashPage =
-                                          0;
+                                          1;
                                       navigate(
                                           isRemoveUntil: true,
                                           context: context,
@@ -219,7 +219,7 @@ class _WalletCreatePinComfirmScreenState
                                       .then((value) {
                                     if (value.isSuccess) {
                                       Get.find<DashBoardController>().dashPage =
-                                          1;
+                                          0;
                                       navigate(
                                           isRemoveUntil: true,
                                           context: context,

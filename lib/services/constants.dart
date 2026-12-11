@@ -21,7 +21,6 @@ class PriceConverter {
   }
 }
 
-
 Widget sizedBoxHeight({required double height}) {
   return SizedBox(
     height: height,
@@ -156,7 +155,7 @@ class AppConstants {
   // Environment & Base URL Configuration
   // ================================================================
   // Live / Online Test Server:
-  static String baseUrl = 'https://test.sathiyasmart.com/api/';
+  static String baseUrl = 'https://test.sathiyasmart.com/api';
 
   // Local Development (USB Cable with 'adb reverse tcp:8000 tcp:8000'):
   // static String baseUrl = 'http://127.0.0.1:8000/';
@@ -168,7 +167,6 @@ class AppConstants {
       'https://play.google.com/store/apps/details?id=com.tpipay.trustindia';
   static const String vendorRegisterUrl =
       'https://test.sathiyasmart.com/vendor/register';
-      
 
   //OTP
   static const String generateOtp = 'api/send-otp';
@@ -222,6 +220,7 @@ class AppConstants {
   static const String postPayOrderWalled = "api/pay-order";
   static const String getOrder = "api/orders";
   static const String postPaymentStatus = "api/order/payment-status";
+  static const String postApplyCoins = "api/checkout/apply-coins";
 
   //Dynamic QR
   static const String postDynamicQR = "api/tpipay/paymentOrder";
@@ -269,7 +268,6 @@ class AppConstants {
   static const String postCreateQRStatus = "api/upi/status";
   static const String postDynamicCreateQR = "api/add-fund/create-order";
   static const String postDynamicQRStatus = "api/add-fund/status";
-
 
   // Spin Wheel
   static const String getSpinWheel = "api/spin/wheels";

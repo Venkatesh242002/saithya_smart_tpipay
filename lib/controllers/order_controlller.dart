@@ -185,4 +185,37 @@ class OrderController extends GetxController implements GetxService {
     userRewordCoinsState = value ?? false;
     update();
   }
+
+  Future<ResponseModel> applyCoins() async {
+    log('----------- applyCoins Called ----------');
+
+    ResponseModel responseModel;
+    isLoading = true;
+    update();
+
+    try {
+      Map<String, dynamic> data = {
+        "use_coins": userRewordCoinsState,
+        "coupon_code": "",
+        "delivery_charge": 0
+      };
+
+      Response response = await orderRepo.applyCoins(data: FormData(data));
+
+      if (response.statusCode == 200 && response.body['status'] == true) {
+        responseModel = ResponseModel(
+            true, response.body['message'] ?? " applyCoins success");
+      } else {
+        responseModel = ResponseModel(
+            false, response.body['error'] ?? "Error while applyCoins user");
+      }
+    } catch (e) {
+      log('ERROR AT applyCoins(): $e');
+      responseModel = ResponseModel(false, "Error while applyCoins user $e");
+    }
+
+    isLoading = false;
+    update();
+    return responseModel;
+  }
 }
