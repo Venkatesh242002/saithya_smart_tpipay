@@ -218,4 +218,35 @@ class OrderController extends GetxController implements GetxService {
     update();
     return responseModel;
   }
+
+  Future<ResponseModel> removeCoins() async {
+    log('----------- removeCoins Called ----------');
+
+    ResponseModel responseModel;
+    isLoading = true;
+    update();
+
+    try {
+      Map<String, dynamic> data = {
+        "use_coins": userRewordCoinsState,
+      };
+
+      Response response = await orderRepo.removeCoins(data: FormData(data));
+
+      if (response.statusCode == 200 && response.body['status'] == true) {
+        responseModel = ResponseModel(
+            true, response.body['message'] ?? " removeCoins success");
+      } else {
+        responseModel = ResponseModel(
+            false, response.body['error'] ?? "Error while removeCoins user");
+      }
+    } catch (e) {
+      log('ERROR AT removeCoins(): $e');
+      responseModel = ResponseModel(false, "Error while removeCoins user $e");
+    }
+
+    isLoading = false;
+    update();
+    return responseModel;
+  }
 }

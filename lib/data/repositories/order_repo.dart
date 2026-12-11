@@ -31,4 +31,10 @@ class OrderRepo {
         "applyCoins",
         data,
       );
+  Future<Response> removeCoins({required FormData data}) async =>
+      await apiClient.postData(
+        AppConstants.postRemoveCoins,
+        "removeCoins",
+        data,
+      );
 }

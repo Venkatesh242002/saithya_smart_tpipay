@@ -15,6 +15,17 @@ class CardModel {
   final String? rewardDiscount;
   final String? membershipDiscount;
   final dynamic membershipPlan;
+  final bool? useCoins;
+  final bool? canUseCoins;
+  final int? availableCoins;
+  final int? coinsUsed;
+  final String? coinDiscount;
+  final int? maxCoinsAllowed;
+  final String? maxCoinDiscount;
+  final int? remainingCoins;
+  final int? coinRate;
+  final String? coinRateLabel;
+  final int? coinMaxPercent;
 
   CardModel({
     this.products,
@@ -30,6 +41,17 @@ class CardModel {
     this.rewardDiscount,
     this.membershipDiscount,
     this.membershipPlan,
+    this.useCoins,
+    this.canUseCoins,
+    this.availableCoins,
+    this.coinsUsed,
+    this.coinDiscount,
+    this.maxCoinsAllowed,
+    this.maxCoinDiscount,
+    this.remainingCoins,
+    this.coinRate,
+    this.coinRateLabel,
+    this.coinMaxPercent,
   });
 
   factory CardModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +84,17 @@ class CardModel {
       rewardDiscount: json["reward_discount"]?.toString(),
       membershipDiscount: json["membership_discount"],
       membershipPlan: json["membership_plan"],
+      useCoins: json["use_coins"],
+      canUseCoins: json["can_use_coins"],
+      availableCoins: json["available_coins"],
+      coinsUsed: json["coins_used"],
+      coinDiscount: json["coin_discount"],
+      maxCoinsAllowed: json["max_coins_allowed"],
+      maxCoinDiscount: json["max_coin_discount"],
+      remainingCoins: json["remaining_coins"],
+      coinRate: json["coin_rate"],
+      coinRateLabel: json["coin_rate_label"],
+      coinMaxPercent: json["coin_max_percent"],
     );
   }
 
@@ -81,6 +114,17 @@ class CardModel {
         "reward_discount": rewardDiscount,
         "membership_discount": membershipDiscount,
         "membership_plan": membershipPlan,
+        "use_coins": useCoins,
+        "can_use_coins": canUseCoins,
+        "available_coins": availableCoins,
+        "coins_used": coinsUsed,
+        "coin_discount": coinDiscount,
+        "max_coins_allowed": maxCoinsAllowed,
+        "max_coin_discount": maxCoinDiscount,
+        "remaining_coins": remainingCoins,
+        "coin_rate": coinRate,
+        "coin_rate_label": coinRateLabel,
+        "coin_max_percent": coinMaxPercent,
       };
 
   String get totalPriceFormat => PriceConverter.convertToNumberFormat(
@@ -100,5 +144,8 @@ class CardModel {
       );
   String get membershipDiscountFormat => PriceConverter.convertToNumberFormat(
         double.tryParse(membershipDiscount ?? "0.00") ?? 0.0,
+      );
+  String get coinDiscountFormat => PriceConverter.convertToNumberFormat(
+        double.tryParse(coinDiscount ?? "0.00") ?? 0.0,
       );
 }

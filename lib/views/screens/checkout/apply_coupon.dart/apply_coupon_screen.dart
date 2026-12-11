@@ -241,8 +241,7 @@ class _ApplyCouponScreenState extends State<ApplyCouponScreen> {
                                     c['formatted_value']?.toString() ??
                                         c['value']?.toString() ??
                                         "";
-                                final desc =
-                                    c['description']?.toString() ?? "";
+                                final desc = c['description']?.toString() ?? "";
 
                                 return Container(
                                   padding: const EdgeInsets.all(16),
@@ -265,8 +264,8 @@ class _ApplyCouponScreenState extends State<ApplyCouponScreen> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 10, vertical: 8),
                                         decoration: BoxDecoration(
-                                          color: secondaryColor
-                                              .withValues(alpha: 0.1),
+                                          color: secondaryColor.withValues(
+                                              alpha: 0.1),
                                           borderRadius:
                                               BorderRadius.circular(10),
                                         ),
@@ -333,45 +332,54 @@ class _ApplyCouponScreenState extends State<ApplyCouponScreen> {
                                           ],
                                         ),
                                       ),
-                                      TextButton(
-                                        onPressed: () {
-                                          couponController
-                                              .validateCouponController(code)
-                                              .then((value) {
-                                            if (value.isSuccess) {
-                                              navigate(
-                                                context: context,
-                                                page: const CheckoutScreen(
-                                                  showDialogOfDiscount: true,
-                                                ),
-                                              );
-                                            } else {
-                                              showToast(
-                                                message: value.message,
-                                                typeCheck: value.isSuccess,
-                                              );
-                                            }
-                                          });
-                                        },
-                                        style: TextButton.styleFrom(
-                                          foregroundColor: secondaryColor,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 14, vertical: 8),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            side: BorderSide(
-                                                color: secondaryColor),
+                                      GetBuilder<ProductController>(
+                                          builder: (ProductController) {
+                                        return TextButton(
+                                          onPressed: () {
+                                            couponController
+                                                .validateCouponController(code)
+                                                .then((value) {
+                                              if (value.isSuccess) {
+                                                ProductController.fetchCard()
+                                                    .then((value2) {
+                                                  // if (value2.isSuccess) {
+                                                  navigate(
+                                                    context: context,
+                                                    page: const CheckoutScreen(
+                                                      showDialogOfDiscount:
+                                                          true,
+                                                    ),
+                                                  );
+                                                  // }
+                                                });
+                                              } else {
+                                                showToast(
+                                                  message: value.message,
+                                                  typeCheck: value.isSuccess,
+                                                );
+                                              }
+                                            });
+                                          },
+                                          style: TextButton.styleFrom(
+                                            foregroundColor: secondaryColor,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 14, vertical: 8),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              side: BorderSide(
+                                                  color: secondaryColor),
+                                            ),
                                           ),
-                                        ),
-                                        child: const Text(
-                                          "APPLY",
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 12,
+                                          child: const Text(
+                                            "APPLY",
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 12,
+                                            ),
                                           ),
-                                        ),
-                                      ),
+                                        );
+                                      }),
                                     ],
                                   ),
                                 );

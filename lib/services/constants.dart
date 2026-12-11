@@ -221,6 +221,7 @@ class AppConstants {
   static const String getOrder = "api/orders";
   static const String postPaymentStatus = "api/order/payment-status";
   static const String postApplyCoins = "api/checkout/apply-coins";
+  static const String postRemoveCoins = "api/checkout/remove-coins";
 
   //Dynamic QR
   static const String postDynamicQR = "api/tpipay/paymentOrder";
