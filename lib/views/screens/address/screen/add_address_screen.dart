@@ -448,17 +448,25 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           const SizedBox(height: 12),
 
                           // Default Address Checkbox
-                          SwitchListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: const Text(
-                              "Set as Default Delivery Address",
-                              style: TextStyle(
-                                  fontSize: 13, fontWeight: FontWeight.w600),
+
+// Default Address Checkbox
+                          Material(
+                            color: Colors.transparent,
+                            child: SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text(
+                                "Set as Default Delivery Address",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              value: basicController.isDefaultAddress,
+                              activeThumbColor: primaryColor,
+                              onChanged: (val) {
+                                basicController.setDefaultAddressToggle(val);
+                              },
                             ),
-                            value: basicController.isDefaultAddress,
-                            activeColor: primaryColor,
-                            onChanged: (val) =>
-                                basicController.setDefaultAddressToggle(val),
                           ),
 
                           const SizedBox(height: 16),

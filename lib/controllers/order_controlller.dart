@@ -111,6 +111,7 @@ class OrderController extends GetxController implements GetxService {
       Response response = await orderRepo.fetchOrder();
       orderFilterList.clear();
       orderList.clear();
+      log("row $response");
       if (response.statusCode == 200 && response.body['status'] == true) {
         orderList = (response.body["data"] as List)
             .map((order) => OrderModel.fromJson(order))
