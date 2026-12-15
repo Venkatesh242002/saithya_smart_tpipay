@@ -25,62 +25,49 @@ class CheckBoxOfOrderUserReward extends StatelessWidget {
               return const SizedBox.shrink();
             }
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            return Row(
               children: [
-                Text(
-                  "Available Reward Coins = "
-                  "${productController.cardModel?.rewardPointsBalance ?? 0}",
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  height: 42,
+                  width: 42,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFA7F3D0),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.savings_rounded,
+                      color: const Color(0xFF065F46)),
                 ),
-                Row(
-                  children: [
-                    Checkbox(
-                      value: orderController.userRewordCoinsState,
-                      onChanged: (bool? value) async {
-                        if (value == null) return;
-
-                        // Update checkbox state.
-                        orderController.updateRewordCoinsState(
-                          value: value,
-                        );
-                        if (orderController.userRewordCoinsState) {
-                          // Apply or remove reward coins.
-                          final result = await orderController.applyCoins();
-
-                          if (result.isSuccess) {
-                            // Refresh cart information.
-                            await productController.fetchCard(
-                              isUserRewardCoin: value,
-                            );
-                          } else {
-                            debugPrint(
-                              'Apply coins failed: ${result.message}',
-                            );
-                          }
-                        } else {
-                          orderController.removeCoins().then((res) {
-                            if (res.isSuccess) {
-                              productController.fetchCard(
-                                isUserRewardCoin: value,
-                              );
-                            }
-                          });
-                        }
-                      },
-                    ),
-                    Text(
-                      "You can use 10% Coins",
-                      style: Helper(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: greyDark,
-                          ),
-                    ),
-                  ],
+                sizedBoxWidth(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Cash Back money",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
+                      ),
+                      sizedBoxHeight(height: 6),
+                      Text(
+                        "28.00 of 30.00 user",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12,
+                              color: greyText2,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch.adaptive(
+                  value: orderController.userRewordCoinsState,
+                  activeTrackColor: primaryColor,
+                  onChanged: (value) {
+                    orderController.updateRewordCoinsState(value: value);
+                  },
                 ),
               ],
             );
