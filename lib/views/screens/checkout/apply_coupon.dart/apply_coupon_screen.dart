@@ -151,6 +151,7 @@ class _ApplyCouponScreenState extends State<ApplyCouponScreen> {
                                 if (value.isSuccess) {
                                   navigate(
                                       context: context,
+                                      isReplace: true,
                                       page: const CheckoutScreen(
                                         showDialogOfDiscount: true,
                                       ));
@@ -345,6 +346,7 @@ class _ApplyCouponScreenState extends State<ApplyCouponScreen> {
                                                   // if (value2.isSuccess) {
                                                   navigate(
                                                     context: context,
+                                                    isReplace: true,
                                                     page: const CheckoutScreen(
                                                       showDialogOfDiscount:
                                                           true,
