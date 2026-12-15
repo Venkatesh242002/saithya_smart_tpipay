@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fortune_wheel/flutter_fortune_wheel.dart';
 import 'package:get/get.dart';
 import 'package:lekra/controllers/dashboard_controller.dart';
-
 import 'package:lekra/controllers/reward_controller.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
@@ -193,25 +192,25 @@ class _SpinWheelPageState extends State<SpinWheelPage> {
                                 rewardsController.setWinSpinWheelModel(winner);
 
                                 // Optional: persist spin result, show toast
-                                // rewardsController
-                                //     .postCreateScratchCard()
-                                //     .then((value) {
-                                //   if (value.isSuccess) {
-                                //     showToast(
-                                //         message: value.message,
-                                //         typeCheck: value.isSuccess);
-                                //     Get.find<DashBoardController>().dashPage =
-                                //         2;
-                                //     navigate(
-                                //         isRemoveUntil: true,
-                                //         context: context,
-                                //         page: const DashboardScreen());
-                                //   } else {
-                                //     showToast(
-                                //         message: value.message,
-                                //         typeCheck: value.isSuccess);
-                                //   }
-                                // });
+                                rewardsController
+                                    .postCreateScratchCard()
+                                    .then((value) {
+                                  if (value.isSuccess) {
+                                    showToast(
+                                        message: value.message,
+                                        typeCheck: value.isSuccess);
+                                    Get.find<DashBoardController>().dashPage =
+                                        0;
+                                    navigate(
+                                        isRemoveUntil: true,
+                                        context: context,
+                                        page: const DashboardScreen());
+                                  } else {
+                                    showToast(
+                                        message: value.message,
+                                        typeCheck: value.isSuccess);
+                                  }
+                                });
 
                                 // Navigate to Order screen with the prize
                                 final prize =

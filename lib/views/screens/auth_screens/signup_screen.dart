@@ -12,6 +12,7 @@ import 'package:lekra/views/screens/auth_screens/login_screen.dart';
 import 'package:lekra/views/screens/dashboard/dashboard_screen.dart';
 import 'package:lekra/views/screens/dashboard/account_screen/screen/privacy_center_screen.dart';
 import 'package:lekra/views/screens/dashboard/account_screen/screen/terms_conditions_screen.dart';
+import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_screen.dart';
 import 'package:lekra/views/screens/widget/text_box/app_text_box.dart';
 
 import '../../../services/theme.dart';
@@ -51,7 +52,8 @@ class _SignUPScreenState extends State<SignUPScreen> {
 
     if (!termsAndConditions) {
       return showToast(
-          message: "Please accept the Terms & Conditions and Privacy Policy to register.",
+          message:
+              "Please accept the Terms & Conditions and Privacy Policy to register.",
           toastType: ToastType.error);
     }
 
@@ -69,7 +71,10 @@ class _SignUPScreenState extends State<SignUPScreen> {
           if (authController.isPhoneNumberVerified) {
             Get.find<DashBoardController>().dashPage = 0;
             Navigator.of(context).pushAndRemoveUntil(
-              getCustomRoute(child: const DashboardScreen()),
+              getCustomRoute(
+                  child: const WalletCreatePinScreen(
+                firstTimeSetPin: true,
+              )),
               (route) => false,
             );
             showToast(message: value.message, typeCheck: value.isSuccess);
@@ -77,7 +82,9 @@ class _SignUPScreenState extends State<SignUPScreen> {
             Navigator.of(context).push(
               getCustomRoute(
                 child: OTPVerification(
-                  phone: registeredPhone.isNotEmpty ? registeredPhone : (authController.userPhoneNumber ?? ''),
+                  phone: registeredPhone.isNotEmpty
+                      ? registeredPhone
+                      : (authController.userPhoneNumber ?? ''),
                   isVerificationPhone: true,
                 ),
               ),
@@ -442,30 +449,36 @@ class _SignUPScreenState extends State<SignUPScreen> {
                                           TextSpan(
                                             text: "Terms & Conditions",
                                             style: TextStyle(
-                                              color: Theme.of(context).primaryColor,
+                                              color: Theme.of(context)
+                                                  .primaryColor,
                                               fontWeight: FontWeight.bold,
-                                              decoration: TextDecoration.underline,
+                                              decoration:
+                                                  TextDecoration.underline,
                                             ),
                                             recognizer: TapGestureRecognizer()
                                               ..onTap = () {
                                                 navigate(
                                                     context: context,
-                                                    page: const TermsAndConditionScreen());
+                                                    page:
+                                                        const TermsAndConditionScreen());
                                               },
                                           ),
                                           const TextSpan(text: " and "),
                                           TextSpan(
                                             text: "Privacy Policy",
                                             style: TextStyle(
-                                              color: Theme.of(context).primaryColor,
+                                              color: Theme.of(context)
+                                                  .primaryColor,
                                               fontWeight: FontWeight.bold,
-                                              decoration: TextDecoration.underline,
+                                              decoration:
+                                                  TextDecoration.underline,
                                             ),
                                             recognizer: TapGestureRecognizer()
                                               ..onTap = () {
                                                 navigate(
                                                     context: context,
-                                                    page: const PrivacyCenterScreen());
+                                                    page:
+                                                        const PrivacyCenterScreen());
                                               },
                                           ),
                                           const TextSpan(

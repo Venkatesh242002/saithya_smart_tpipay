@@ -6,7 +6,6 @@ import 'package:lekra/services/constants.dart';
 import 'package:lekra/views/base/custom_refresh_indicator.dart';
 import 'package:lekra/views/screens/card_screen/components/cardItemSection.dart';
 import 'package:lekra/views/screens/card_screen/components/checkout_button.dart';
-import 'package:lekra/views/screens/card_screen/components/order_summary.dart';
 import 'package:lekra/views/screens/checkout/checkout_screen/components/billing_summary_section.dart';
 import 'package:lekra/views/screens/widget/custom_appbar/custom_appbar2.dart';
 
