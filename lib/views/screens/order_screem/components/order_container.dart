@@ -15,6 +15,10 @@ class OrderContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final images = productModel.images;
+
+    final imageUrl =
+        (images != null && images.isNotEmpty) ? images.first.url ?? "" : "";
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -32,7 +36,7 @@ class OrderContainer extends StatelessWidget {
       child: Row(
         children: [
           CustomImage(
-            path: productModel.images?[0].url ?? "",
+            path: imageUrl,
             height: 100,
             width: 100,
             fit: BoxFit.cover,
