@@ -34,6 +34,7 @@ class BillingSummarySection extends StatelessWidget {
               RowBillingText(
                 label: "Subtotal",
                 price: productController.cardModel?.subtotalFormat ?? "",
+                textColorBlack: true,
               ),
               // Discount list
               (double.tryParse(
@@ -82,7 +83,7 @@ class BillingSummarySection extends StatelessWidget {
                       0
                   ? RowBillingText(
                       label:
-                          "Coupon Discount  ${productController.cardModel?.couponValue}",
+                          "Coupon Discount  ${productController.cardModel?.couponCode}",
                       price:
                           "-${productController.cardModel?.couponDiscountFormat ?? ""}",
                     )

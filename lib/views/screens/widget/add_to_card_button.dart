@@ -99,7 +99,7 @@ class AddToCardButton extends StatelessWidget {
                                     ),
                             children: [
                               TextSpan(
-                                text: "Add to Card",
+                                text: "Add to Cart",
                               ),
                             ],
                           ),

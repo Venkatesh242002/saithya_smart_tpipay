@@ -10,6 +10,8 @@ class CardModel {
   final String? couponType;
   final String? couponValue;
   final String? couponDiscount;
+  final String? couponCode;
+
   final int? rewardPointsUsed;
   final int? rewardPointsBalance;
   final String? rewardDiscount;
@@ -40,6 +42,7 @@ class CardModel {
     this.productDiscount,
     this.totalPrice,
     this.couponDiscount,
+    this.couponCode,
     this.couponType,
     this.couponValue,
     this.rewardPointsUsed,
@@ -87,6 +90,7 @@ class CardModel {
       couponType: json["coupon_type"]?.toString(),
       couponValue: json["coupon_value"]?.toString(),
       couponDiscount: json["coupon_discount"]?.toString(),
+      couponCode: json["coupon_code"],
       rewardPointsUsed: json["reward_points_used"] is int
           ? json["reward_points_used"]
           : int.tryParse(json["reward_points_used"]?.toString() ?? "0"),
@@ -125,6 +129,7 @@ class CardModel {
         "product_discount": productDiscount,
         "total_price": totalPrice,
         "coupon_discount": couponDiscount,
+        "coupon_code": couponCode,
         "coupon_type": couponType,
         "coupon_value": couponValue,
         "reward_points_used": rewardPointsUsed,
@@ -174,5 +179,8 @@ class CardModel {
       );
   String get cashbackDiscountFormat => PriceConverter.convertToNumberFormat(
         double.tryParse(cashbackDiscount ?? "0.00") ?? 0.0,
+      );
+  String get availableCashbackFormat => PriceConverter.convertToNumberFormat(
+        availableCashback ?? 0.0,
       );
 }

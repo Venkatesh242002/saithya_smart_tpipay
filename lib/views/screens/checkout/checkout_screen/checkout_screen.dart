@@ -79,47 +79,52 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   }),
                 ),
               ),
-              GetBuilder<BasicController>(builder: (basicController) {
-                return Padding(
-                  padding: AppConstants.screenPadding,
-                  child: ProfileButton(
-                      title: "Proceed to pay",
-                      onPressed: () {
-                        if (basicController.selectAddress == null) {
-                          showToast(
-                              message: "Select a address",
-                              toastType: ToastType.info);
-                          return;
-                        }
-                        if (_formKey.currentState?.validate() ?? false) {
-                          Get.find<OrderController>()
-                              .postCheckout(
-                                  addressId: Get.find<BasicController>()
-                                      .selectAddress
-                                      ?.id,
-                                  code: Get.find<CouponController>().couponCode)
-                              .then(
-                            (value) {
-                              if (value.isSuccess) {
-                                navigate(
-                                    context: context,
-                                    page: SelectPaymentScreen(
-                                      totalAmount: Get.find<ProductController>()
-                                              .cardModel
-                                              ?.totalPriceFormat ??
-                                          "",
-                                    ));
-                              } else {
-                                showToast(
-                                    message: value.message,
-                                    typeCheck: value.isSuccess);
-                              }
-                            },
-                          );
-                        }
-                      },
-                      color: secondaryColor),
-                );
+              GetBuilder<ProductController>(builder: (productController) {
+                return GetBuilder<BasicController>(builder: (basicController) {
+                  return Padding(
+                    padding: AppConstants.screenPadding,
+                    child: ProfileButton(
+                        title:
+                            "Proceed to pay ${productController.cardModel?.totalPriceFormat ?? "0.0"}",
+                        onPressed: () {
+                          if (basicController.selectAddress == null) {
+                            showToast(
+                                message: "Select a address",
+                                toastType: ToastType.info);
+                            return;
+                          }
+                          if (_formKey.currentState?.validate() ?? false) {
+                            Get.find<OrderController>()
+                                .postCheckout(
+                                    addressId: Get.find<BasicController>()
+                                        .selectAddress
+                                        ?.id,
+                                    code:
+                                        Get.find<CouponController>().couponCode)
+                                .then(
+                              (value) {
+                                if (value.isSuccess) {
+                                  navigate(
+                                      context: context,
+                                      page: SelectPaymentScreen(
+                                        totalAmount:
+                                            Get.find<ProductController>()
+                                                    .cardModel
+                                                    ?.totalPriceFormat ??
+                                                "",
+                                      ));
+                                } else {
+                                  showToast(
+                                      message: value.message,
+                                      typeCheck: value.isSuccess);
+                                }
+                              },
+                            );
+                          }
+                        },
+                        color: secondaryColor),
+                  );
+                });
               }),
               const SizedBox(
                 height: 20,

@@ -5,10 +5,12 @@ import 'package:lekra/services/theme.dart';
 class RowBillingText extends StatelessWidget {
   final String label;
   final String price;
+  final bool textColorBlack;
   const RowBillingText({
     super.key,
     required this.label,
     required this.price,
+    this.textColorBlack = false,
   });
 
   @override
@@ -24,14 +26,16 @@ class RowBillingText extends StatelessWidget {
           Text(
             label,
             style: Helper(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 14, fontWeight: FontWeight.w400, color: greyBillText),
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: textColorBlack ? black : green),
           ),
           Text(
             price,
             style: Helper(context).textTheme.bodyMedium?.copyWith(
                 fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: blackBillingText),
+                fontWeight: FontWeight.w500,
+                color: textColorBlack ? black : green),
           ),
         ],
       ),

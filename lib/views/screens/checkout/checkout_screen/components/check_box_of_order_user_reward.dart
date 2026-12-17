@@ -52,7 +52,7 @@ class CheckBoxOfOrderUserReward extends StatelessWidget {
                       ),
                       sizedBoxHeight(height: 6),
                       Text(
-                        "28.00 of 30.00 user",
+                        "${productController.cardModel?.availableCashbackFormat ?? "0.00"} of ${productController.cardModel?.cashbackDiscountFormat ?? "0.00"} user",
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               fontSize: 12,

@@ -26,7 +26,7 @@ class ProfileButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           disabledBackgroundColor: color.withValues(alpha: 0.4),
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
@@ -37,10 +37,29 @@ class ProfileButton extends StatelessWidget {
                   color: white,
                 ),
               )
-            : Text(
-                title,
-                style: Helper(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w400, fontSize: 16, color: white),
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.payment,
+                    color: white,
+                    size: 28,
+                  ),
+                  sizedBoxWidth(width: 16),
+                  Text(
+                    title,
+                    style: Helper(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16,
+                        color: white),
+                  ),
+                  sizedBoxWidth(width: 16),
+                  Icon(
+                    Icons.arrow_forward,
+                    color: white,
+                    size: 28,
+                  ),
+                ],
               ),
       ),
     );
