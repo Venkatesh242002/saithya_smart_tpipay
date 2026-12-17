@@ -4,8 +4,10 @@ import 'package:lekra/controllers/home_controller.dart';
 import 'package:lekra/data/models/home/category_model.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
+import 'package:lekra/views/base/common_button.dart';
 import 'package:lekra/views/base/custom_image.dart';
 import 'package:lekra/views/pay_section/pay_home/pay_home_screen.dart';
+import 'package:lekra/views/screens/categories_screen/categories_screen.dart';
 import 'package:lekra/views/screens/category_screen/category_details_screen.dart';
 
 class ExploreCategorySection extends StatelessWidget {
@@ -33,6 +35,30 @@ class ExploreCategorySection extends StatelessWidget {
                   ),
                 ),
               ),
+              CustomButton(
+                onTap: () {
+                  navigate(context: context, page: CategoriesScreen());
+                },
+                type: ButtonType.tertiary,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      "View All",
+                      style: Helper(context).textTheme.bodyMedium?.copyWith(
+                            fontSize: 12,
+                            color: primaryColor,
+                          ),
+                    ),
+                    sizedBoxWidth(width: 1),
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      color: primaryColor,
+                      size: 12,
+                    )
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -57,12 +83,11 @@ class ExploreCategorySection extends StatelessWidget {
                             backgroundColor: white,
                             child: CustomImage(
                               path: Assets.imagesOnlyLogo,
-                              width: 56,
-                              height: 56,
+                              width: 52,
+                              height: 52,
                               fit: BoxFit.contain,
                             )),
                       ),
-                      const SizedBox(height: 8),
                       Text(
                         AppConstants.payAppName,
                         textAlign: TextAlign.center,
@@ -80,7 +105,7 @@ class ExploreCategorySection extends StatelessWidget {
                     ? CategoryModel()
                     : homeController.categoryList[index - 1];
 
-                return _CategoryCard(category: category);
+                return CategoryCardWidget(category: category);
               },
             ),
           ),
@@ -90,10 +115,10 @@ class ExploreCategorySection extends StatelessWidget {
   }
 }
 
-class _CategoryCard extends StatelessWidget {
+class CategoryCardWidget extends StatelessWidget {
   final CategoryModel category;
 
-  const _CategoryCard({required this.category});
+  const CategoryCardWidget({required this.category});
 
   @override
   Widget build(BuildContext context) {
@@ -111,19 +136,22 @@ class _CategoryCard extends StatelessWidget {
                   categoryModel: category,
                 ));
           },
-          child: CircleAvatar(
-              radius: 32,
-              backgroundColor: white,
+          child: Container(
+              clipBehavior: Clip.antiAlias,
+              decoration:
+                  BoxDecoration(borderRadius: BorderRadius.circular(12)),
               child: CustomImage(
                 path: category.icon ?? "",
-                width: 40,
-                height: 40,
+                width: 56,
+                height: 56,
                 fit: BoxFit.cover,
               )),
         ),
         const SizedBox(height: 8),
         Text(
           category.name ?? "",
+          maxLines: 2,
+          overflow: TextOverflow.clip,
           style: theme.textTheme.bodyMedium?.copyWith(
             fontWeight: FontWeight.w600,
             fontSize: 12,
