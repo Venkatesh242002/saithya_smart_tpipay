@@ -158,46 +158,115 @@ class _LocationPickerMapScreenState extends State<LocationPickerMapScreen> {
     setState(() => _isMovingToCurrentLocation = true);
 
     try {
+      // STEP 1: Check GPS services.
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
       if (!serviceEnabled) {
+        if (mounted) {
+          _showMessage('Please enable your device location.');
+        }
+
         await Geolocator.openLocationSettings();
-        _showMessage('Please enable your device location.');
         return;
       }
 
+      // STEP 2: Check location permission.
       LocationPermission permission = await Geolocator.checkPermission();
+
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
 
       if (permission == LocationPermission.denied) {
-        _showMessage('Location permission denied.');
+        if (mounted) {
+          _showMessage('Location permission denied.');
+        }
         return;
       }
 
       if (permission == LocationPermission.deniedForever) {
+        if (mounted) {
+          _showMessage(
+            'Enable location permission in app settings.',
+          );
+        }
+
         await Geolocator.openAppSettings();
-        _showMessage('Enable location permission in app settings.');
         return;
       }
 
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 12),
-        ),
-      );
+      // STEP 3: Get current GPS position.
+      Position position;
+      bool usedLastKnownPosition = false;
+
+      try {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+            timeLimit: Duration(seconds: 30),
+          ),
+        );
+
+        developer.log(
+          'Fresh GPS received: '
+          '${position.latitude}, ${position.longitude}',
+          name: 'LocationPickerMapScreen',
+        );
+      } on TimeoutException catch (e, stackTrace) {
+        developer.log(
+          'GPS timeout. Trying last known location...',
+          name: 'LocationPickerMapScreen',
+          error: e,
+          stackTrace: stackTrace,
+        );
+
+        // STEP 4: Get last known location.
+        final lastPosition = await Geolocator.getLastKnownPosition();
+
+        if (lastPosition == null) {
+          if (mounted) {
+            _showMessage(
+              'Unable to detect your location. '
+              'Please try outdoors or move the map manually.',
+            );
+          }
+          return;
+        }
+
+        position = lastPosition;
+        usedLastKnownPosition = true;
+
+        developer.log(
+          'Using last known position: '
+          '${position.latitude}, ${position.longitude}',
+          name: 'LocationPickerMapScreen',
+        );
+      }
 
       if (!mounted) return;
 
-      final target = LatLng(position.latitude, position.longitude);
+      // STEP 5: Move map to detected location.
+      final target = LatLng(
+        position.latitude,
+        position.longitude,
+      );
+
       _currentCenter = target;
 
       if (_mapReady) {
         _mapController.move(target, 16.5);
       }
 
+      // STEP 6: Update address, city and PIN code.
       _scheduleReverseGeocode(target);
+
+      // STEP 7: Inform the user if cached coordinates were used.
+      if (usedLastKnownPosition) {
+        _showMessage(
+          'GPS is taking longer. Showing your last known location. '
+          'Please verify the delivery point on the map.',
+        );
+      }
     } catch (e, stackTrace) {
       developer.log(
         'Could not move map to current location',
@@ -205,7 +274,13 @@ class _LocationPickerMapScreenState extends State<LocationPickerMapScreen> {
         error: e,
         stackTrace: stackTrace,
       );
-      _showMessage('Unable to get your current location.');
+
+      if (mounted) {
+        _showMessage(
+          'Unable to get your current location. '
+          'Please check GPS permission and try again.',
+        );
+      }
     } finally {
       if (mounted) {
         setState(() => _isMovingToCurrentLocation = false);

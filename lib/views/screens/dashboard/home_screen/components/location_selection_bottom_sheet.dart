@@ -437,50 +437,55 @@ class _LocationSelectionBottomSheetState
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: Colors.grey.shade200),
                           ),
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 4),
-                            leading: Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: primaryColor.withValues(alpha: 0.1),
-                                shape: BoxShape.circle,
+                          child: Material(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(12),
+                            clipBehavior: Clip.antiAlias,
+                            child: ListTile(
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14, vertical: 4),
+                              leading: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: primaryColor.withValues(alpha: 0.1),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  title.contains("HOME")
+                                      ? Icons.home
+                                      : (title.contains("WORK")
+                                          ? Icons.work
+                                          : Icons.location_on),
+                                  color: primaryColor,
+                                  size: 18,
+                                ),
                               ),
-                              child: Icon(
-                                title.contains("HOME")
-                                    ? Icons.home
-                                    : (title.contains("WORK")
-                                        ? Icons.work
-                                        : Icons.location_on),
-                                color: primaryColor,
-                                size: 18,
+                              title: Text(
+                                title,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold, fontSize: 13),
                               ),
+                              subtitle: Text(
+                                fullText,
+                                style: TextStyle(
+                                    fontSize: 11, color: Colors.grey.shade700),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: const Icon(Icons.arrow_forward_ios,
+                                  size: 14, color: Colors.grey),
+                              onTap: () {
+                                Get.find<LocationController>()
+                                    .setFromSavedAddress(
+                                  addressText: fullText,
+                                  pin: pin,
+                                  cityName: addr.city,
+                                  latitude: lat,
+                                  longitude: lng,
+                                );
+                                Navigator.of(context).pop();
+                              },
                             ),
-                            title: Text(
-                              title,
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold, fontSize: 13),
-                            ),
-                            subtitle: Text(
-                              fullText,
-                              style: TextStyle(
-                                  fontSize: 11, color: Colors.grey.shade700),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            trailing: const Icon(Icons.arrow_forward_ios,
-                                size: 14, color: Colors.grey),
-                            onTap: () {
-                              Get.find<LocationController>()
-                                  .setFromSavedAddress(
-                                addressText: fullText,
-                                pin: pin,
-                                cityName: addr.city,
-                                latitude: lat,
-                                longitude: lng,
-                              );
-                              Navigator.of(context).pop();
-                            },
                           ),
                         );
                       }).toList(),

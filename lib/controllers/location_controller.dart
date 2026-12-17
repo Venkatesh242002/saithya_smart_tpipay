@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/api/api_client.dart';
 import '../services/constants.dart';
 import 'home_controller.dart';
+import 'dart:async';
 
 /// Manages the user's selected delivery location.
 ///
@@ -88,12 +89,21 @@ class LocationController extends GetxController implements GetxService {
 
   /// Detect the current GPS position, reverse geocode it, persist it,
   /// update API headers, sync it to the backend, and refresh products.
-  Future<bool> fetchCurrentGPSLocation({bool showToastMessage = true}) async {
+
+  /// Detect the current GPS position, reverse geocode it, persist it,
+  /// update API headers, sync it to the backend, and refresh products.
+  Future<bool> fetchCurrentGPSLocation({
+    bool showToastMessage = true,
+  }) async {
+    if (isLoading) return false;
+
     isLoading = true;
     update();
 
     try {
+      // STEP 1: Check whether location services are enabled.
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
       if (!serviceEnabled) {
         if (showToastMessage) {
           showToast(
@@ -101,11 +111,14 @@ class LocationController extends GetxController implements GetxService {
             typeCheck: false,
           );
         }
+
         await Geolocator.openLocationSettings();
         return false;
       }
 
+      // STEP 2: Check location permission.
       LocationPermission permission = await Geolocator.checkPermission();
+
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
@@ -118,6 +131,7 @@ class LocationController extends GetxController implements GetxService {
             typeCheck: false,
           );
         }
+
         return false;
       }
 
@@ -129,25 +143,74 @@ class LocationController extends GetxController implements GetxService {
             typeCheck: false,
           );
         }
+
         await Geolocator.openAppSettings();
         return false;
       }
 
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 12),
-        ),
+      // STEP 3: Get current GPS coordinates.
+      Position position;
+      bool usedLastKnownPosition = false;
+
+      try {
+        position = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+            timeLimit: Duration(seconds: 30),
+          ),
+        );
+
+        developer.log(
+          'Fresh GPS location received: ${position.latitude}, ${position.longitude}',
+          name: 'LocationController',
+        );
+      } on TimeoutException catch (e, stackTrace) {
+        developer.log(
+          'GPS timeout. Trying last known location...',
+          name: 'LocationController',
+          error: e,
+          stackTrace: stackTrace,
+        );
+
+        // STEP 4: Try the last known GPS position.
+        final lastPosition = await Geolocator.getLastKnownPosition();
+
+        if (lastPosition == null) {
+          if (showToastMessage) {
+            showToast(
+              message:
+                  'Unable to detect GPS location. Please try outdoors or select your location using the map.',
+              typeCheck: false,
+            );
+          }
+
+          return false;
+        }
+
+        position = lastPosition;
+        usedLastKnownPosition = true;
+
+        developer.log(
+          'Using last known GPS location: ${position.latitude}, ${position.longitude}',
+          name: 'LocationController',
+        );
+      }
+
+      // STEP 5: Update latitude and longitude.
+      latLng = LatLng(
+        position.latitude,
+        position.longitude,
       );
 
-      latLng = LatLng(position.latitude, position.longitude);
       isGpsActive = true;
 
       String formattedAddress = '${position.latitude.toStringAsFixed(4)}, '
           '${position.longitude.toStringAsFixed(4)}';
+
       String? detectedPin;
       String? detectedCity;
 
+      // STEP 6: Reverse geocoding.
       try {
         final placemarks = await placemarkFromCoordinates(
           position.latitude,
@@ -156,21 +219,27 @@ class LocationController extends GetxController implements GetxService {
 
         if (placemarks.isNotEmpty) {
           final place = placemarks.first;
+
           detectedPin = place.postalCode;
+
           detectedCity = place.locality?.isNotEmpty == true
               ? place.locality
               : place.subAdministrativeArea;
 
           final parts = <String>[];
+
           if (place.subLocality?.isNotEmpty == true) {
             parts.add(place.subLocality!);
           }
+
           if (place.locality?.isNotEmpty == true) {
             parts.add(place.locality!);
           }
+
           if (place.administrativeArea?.isNotEmpty == true) {
             parts.add(place.administrativeArea!);
           }
+
           if (detectedPin?.isNotEmpty == true) {
             parts.add(detectedPin!);
           }
@@ -188,10 +257,12 @@ class LocationController extends GetxController implements GetxService {
         );
       }
 
+      // STEP 7: Update controller values.
       userLocation = formattedAddress;
       pincode = detectedPin;
       city = detectedCity;
 
+      // STEP 8: Save location locally.
       await _persistLocation(
         lat: position.latitude.toString(),
         lng: position.longitude.toString(),
@@ -200,12 +271,14 @@ class LocationController extends GetxController implements GetxService {
         cityName: city ?? '',
       );
 
+      // STEP 9: Update API headers.
       apiClient.updateLocationHeaders(
         lat: position.latitude.toString(),
         lng: position.longitude.toString(),
         pincode: pincode,
       );
 
+      // STEP 10: Sync location with backend.
       await _syncToBackend(
         position.latitude,
         position.longitude,
@@ -214,14 +287,19 @@ class LocationController extends GetxController implements GetxService {
         userLocation,
       );
 
+      // STEP 11: Show success message.
       if (showToastMessage) {
         showToast(
-          message: 'Location updated: $userLocation',
+          message: usedLastKnownPosition
+              ? 'Using your last known GPS location: $userLocation'
+              : 'Location updated: $userLocation',
           typeCheck: true,
         );
       }
 
+      // STEP 12: Refresh serviceable products.
       reloadServiceableProducts();
+
       return true;
     } catch (e, stackTrace) {
       developer.log(
@@ -233,10 +311,11 @@ class LocationController extends GetxController implements GetxService {
 
       if (showToastMessage) {
         showToast(
-          message: 'Failed to detect GPS location: $e',
+          message: 'Failed to detect GPS location. Please try again.',
           typeCheck: false,
         );
       }
+
       return false;
     } finally {
       isLoading = false;
