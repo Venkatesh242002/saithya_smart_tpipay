@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lekra/controllers/auth_controller.dart';
+import 'package:lekra/controllers/reward_controller.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/wallet_screen.dart';
 import 'package:lekra/views/screens/rewards/screen/rewards_screen/rewards_screen.dart';
@@ -190,15 +191,69 @@ class SaathiyaPayBar extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildQuickAction(
-                      context,
-                      icon: Icons.casino_outlined,
-                      label: "Daily Spin",
-                      badge: "WIN",
-                      badgeColor: Colors.redAccent,
-                      onTap: () => navigate(
-                          context: context, page: const SpinWheelPage()),
-                    ),
+                    GetBuilder<RewardsController>(builder: (rewardsController) {
+                      return _buildQuickAction(
+                        context,
+                        icon: Icons.casino_outlined,
+                        label: "Daily Spin",
+                        badge: "WIN",
+                        badgeColor: Colors.redAccent,
+                        onTap: () async {
+                          final value =
+                              await rewardsController.fetchSpinWheelDaily();
+
+                          if (!context.mounted) return;
+
+                          if (value.isSuccess &&
+                              rewardsController.canSpinToday) {
+                            // final shouldSpin = await showDialog<bool>(
+                            //   context: context,
+                            //   builder: (dialogContext) => AlertDialog(
+                            //     title: const Text("Daily Spin Wheel 🎡"),
+                            //     content: const Text(
+                            //       "Your daily spin is ready! Would you like to spin the wheel now?",
+                            //     ),
+                            //     actions: [
+                            //       TextButton(
+                            //         onPressed: () =>
+                            //             Navigator.pop(dialogContext, false),
+                            //         child: const Text("Later"),
+                            //       ),
+                            //       ElevatedButton(
+                            //         onPressed: () =>
+                            //             Navigator.pop(dialogContext, true),
+                            //         child: const Text("Spin Now"),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // );
+
+                            navigate(
+                              context: context,
+                              page: const SpinWheelPage(),
+                            );
+                          } else if (value.isSuccess &&
+                              !rewardsController.canSpinToday) {
+                            showDialog<void>(
+                              context: context,
+                              builder: (dialogContext) => AlertDialog(
+                                title: const Text("Daily Spin"),
+                                content: const Text(
+                                  "You have already used your daily spin. Come back tomorrow!",
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.pop(dialogContext),
+                                    child: const Text("OK"),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                        },
+                      );
+                    }),
                     _buildQuickAction(
                       context,
                       icon: Icons.card_giftcard_rounded,

@@ -272,6 +272,7 @@ class AppConstants {
 
   // Spin Wheel
   static const String getSpinWheel = "api/spin/wheels";
+  static const String getSpinWheelDaily = "/api/spin-wheel/items";
   static const String postCreateScratchCard = "api/scratchcard/create";
 
   //  Legal Policies & Statutory Compliance (DPDP & IT Act)

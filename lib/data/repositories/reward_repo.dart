@@ -21,13 +21,14 @@ class RewardRepo {
   Future<Response> fetchSpinWheel() async =>
       await apiClient.getData(AppConstants.getSpinWheel, "getSpinWheel");
 
+  Future<Response> fetchSpinWheelDaily() async => await apiClient.getData(
+      AppConstants.getSpinWheelDaily, "fetchSpinWheelDaily");
+
   Future<Response> postCreateScratchCard({required FormData data}) async =>
       await apiClient.postData(
           AppConstants.postCreateScratchCard, "postCreateScratchCard", data);
 
   Future<Response> postConvertPoints({required int points}) async =>
-      await apiClient.postData(
-          AppConstants.convertRewardPoints,
-          "postConvertPoints",
-          {'points': points});
+      await apiClient.postData(AppConstants.convertRewardPoints,
+          "postConvertPoints", {'points': points});
 }

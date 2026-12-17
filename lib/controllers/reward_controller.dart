@@ -219,6 +219,51 @@ class RewardsController extends GetxController implements GetxService {
     return responseModel;
   }
 
+  bool canSpinToday = false;
+  Future<ResponseModel> fetchSpinWheelDaily() async {
+    log('----------- fetchSpinWheelDaily Called() -------------');
+
+    ResponseModel responseModel = ResponseModel(false, "Unknown error");
+
+    isLoading = true;
+    spinWheelList.clear();
+    canSpinToday = false;
+    update();
+
+    try {
+      Response response = await rewardRepo.fetchSpinWheelDaily();
+
+      if (response.statusCode == 200 &&
+          response.body['status'] == true &&
+          response.body['data'] is List) {
+        spinWheelList = (response.body['data'] as List)
+            .map((e) => SpinWheelModel.fromJson(e))
+            .toList();
+        canSpinToday = response.body['can_spin_today'];
+        log("canSpinToday = $canSpinToday");
+        resetSpinResult();
+
+        responseModel = ResponseModel(
+          true,
+          response.body['message'] ?? "Success fetchSpinWheelDaily",
+        );
+      } else {
+        responseModel = ResponseModel(
+          false,
+          response.body['error'] ?? "Something went wrong fetchSpinWheelDaily",
+        );
+      }
+    } catch (e) {
+      responseModel = ResponseModel(false, "Catch");
+      log("****** Error ****** $e", name: "fetchSpinWheelDaily");
+    } finally {
+      isLoading = false;
+      update();
+    }
+
+    return responseModel;
+  }
+
   SpinWheelModel? winSpinWheelModel;
 
 // Spin completion status
