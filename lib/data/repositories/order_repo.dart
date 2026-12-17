@@ -25,16 +25,16 @@ class OrderRepo {
         AppConstants.getOrder,
         "fetchOrder",
       );
-  Future<Response> applyCoins({required FormData data}) async =>
+  Future<Response> applyCashBackMoney({required FormData data}) async =>
       await apiClient.postData(
-        AppConstants.postApplyCoins,
-        "applyCoins",
+        AppConstants.postApplyCashBackMoney,
+        "applyCashBackMoney",
         data,
       );
-  Future<Response> removeCoins({required FormData data}) async =>
+  Future<Response> removeCashBackMoney({required FormData data}) async =>
       await apiClient.postData(
-        AppConstants.postRemoveCoins,
-        "removeCoins",
+        AppConstants.postRemoveCashBackMoney,
+        "removeCashBackMoney",
         data,
       );
 }

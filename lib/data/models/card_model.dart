@@ -26,6 +26,12 @@ class CardModel {
   final int? coinRate;
   final String? coinRateLabel;
   final int? coinMaxPercent;
+  final bool? useCashback;
+  final bool? canUseCashback;
+  final String? cashbackBalance;
+  final double? availableCashback;
+  final String? cashbackUsed;
+  final String? cashbackDiscount;
 
   CardModel({
     this.products,
@@ -52,6 +58,12 @@ class CardModel {
     this.coinRate,
     this.coinRateLabel,
     this.coinMaxPercent,
+    this.useCashback,
+    this.canUseCashback,
+    this.cashbackBalance,
+    this.availableCashback,
+    this.cashbackUsed,
+    this.cashbackDiscount,
   });
 
   factory CardModel.fromJson(Map<String, dynamic> json) {
@@ -95,6 +107,12 @@ class CardModel {
       coinRate: json["coin_rate"],
       coinRateLabel: json["coin_rate_label"],
       coinMaxPercent: json["coin_max_percent"],
+      useCashback: json["use_cashback"],
+      canUseCashback: json["can_use_cashback"],
+      cashbackBalance: json["cashback_balance"],
+      availableCashback: json["available_cashback"]?.toDouble(),
+      cashbackUsed: json["cashback_used"],
+      cashbackDiscount: json["cashback_discount"],
     );
   }
 
@@ -125,6 +143,12 @@ class CardModel {
         "coin_rate": coinRate,
         "coin_rate_label": coinRateLabel,
         "coin_max_percent": coinMaxPercent,
+        "use_cashback": useCashback,
+        "can_use_cashback": canUseCashback,
+        "cashback_balance": cashbackBalance,
+        "available_cashback": availableCashback,
+        "cashback_used": cashbackUsed,
+        "cashback_discount": cashbackDiscount,
       };
 
   String get totalPriceFormat => PriceConverter.convertToNumberFormat(
@@ -147,5 +171,8 @@ class CardModel {
       );
   String get coinDiscountFormat => PriceConverter.convertToNumberFormat(
         double.tryParse(coinDiscount ?? "0.00") ?? 0.0,
+      );
+  String get cashbackDiscountFormat => PriceConverter.convertToNumberFormat(
+        double.tryParse(cashbackDiscount ?? "0.00") ?? 0.0,
       );
 }

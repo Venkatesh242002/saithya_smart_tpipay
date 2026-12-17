@@ -87,16 +87,16 @@ class BillingSummarySection extends StatelessWidget {
                           "-${productController.cardModel?.couponDiscountFormat ?? ""}",
                     )
                   : const SizedBox(),
-              //* coins discount
+              //* Back Money discount
 
-              (double.tryParse(productController.cardModel?.coinDiscount ??
+              (double.tryParse(productController.cardModel?.cashbackDiscount ??
                               "0.00") ??
                           0.0) >
                       0
                   ? RowBillingText(
-                      label: "Coins Discount",
+                      label: "CashBack Money Discount",
                       price:
-                          "-${productController.cardModel?.coinDiscountFormat ?? ""}",
+                          "-${productController.cardModel?.cashbackDiscountFormat ?? ""}",
                     )
                   : const SizedBox(),
 

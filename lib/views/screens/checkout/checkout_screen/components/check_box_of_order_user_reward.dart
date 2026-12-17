@@ -17,11 +17,11 @@ class CheckBoxOfOrderUserReward extends StatelessWidget {
         return GetBuilder<OrderController>(
           builder: (orderController) {
             // Handle nullable bool safely.
-            final bool canUseCoins =
-                productController.cardModel?.canUseCoins ?? false;
+            final bool canUseBackMoney =
+                productController.cardModel?.canUseCashback ?? false;
 
             // Hide the reward section if coins cannot be used.
-            if (!canUseCoins) {
+            if (!canUseBackMoney) {
               return const SizedBox.shrink();
             }
 
@@ -67,6 +67,19 @@ class CheckBoxOfOrderUserReward extends StatelessWidget {
                   activeTrackColor: primaryColor,
                   onChanged: (value) {
                     orderController.updateRewordCoinsState(value: value);
+                    if (value) {
+                      orderController.applyCashBackMoney().then((value) {
+                        if (value.isSuccess) {
+                          productController.fetchCard();
+                        }
+                      });
+                    } else {
+                      orderController.removeCashBackMoney().then((value) {
+                        if (value.isSuccess) {
+                          productController.fetchCard();
+                        }
+                      });
+                    }
                   },
                 ),
               ],

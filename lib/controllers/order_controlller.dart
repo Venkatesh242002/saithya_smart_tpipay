@@ -187,8 +187,8 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel> applyCoins() async {
-    log('----------- applyCoins Called ----------');
+  Future<ResponseModel> applyCashBackMoney() async {
+    log('----------- applyCashBackMoney Called ----------');
 
     ResponseModel responseModel;
     isLoading = true;
@@ -196,23 +196,25 @@ class OrderController extends GetxController implements GetxService {
 
     try {
       Map<String, dynamic> data = {
-        "use_coins": userRewordCoinsState,
+        "use_cashback": userRewordCoinsState,
         "coupon_code": "",
         "delivery_charge": 0
       };
 
-      Response response = await orderRepo.applyCoins(data: FormData(data));
+      Response response =
+          await orderRepo.applyCashBackMoney(data: FormData(data));
 
       if (response.statusCode == 200 && response.body['status'] == true) {
         responseModel = ResponseModel(
-            true, response.body['message'] ?? " applyCoins success");
+            true, response.body['message'] ?? " applyCashBackMoney success");
       } else {
-        responseModel = ResponseModel(
-            false, response.body['error'] ?? "Error while applyCoins user");
+        responseModel = ResponseModel(false,
+            response.body['error'] ?? "Error while applyCashBackMoney user");
       }
     } catch (e) {
-      log('ERROR AT applyCoins(): $e');
-      responseModel = ResponseModel(false, "Error while applyCoins user $e");
+      log('ERROR AT applyCashBackMoney(): $e');
+      responseModel =
+          ResponseModel(false, "Error while applyCashBackMoney user $e");
     }
 
     isLoading = false;
@@ -220,8 +222,8 @@ class OrderController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> removeCoins() async {
-    log('----------- removeCoins Called ----------');
+  Future<ResponseModel> removeCashBackMoney() async {
+    log('----------- removeCashBackMoney Called ----------');
 
     ResponseModel responseModel;
     isLoading = true;
@@ -229,21 +231,23 @@ class OrderController extends GetxController implements GetxService {
 
     try {
       Map<String, dynamic> data = {
-        "use_coins": userRewordCoinsState,
+        "use_cashback": userRewordCoinsState,
       };
 
-      Response response = await orderRepo.removeCoins(data: FormData(data));
+      Response response =
+          await orderRepo.removeCashBackMoney(data: FormData(data));
 
       if (response.statusCode == 200 && response.body['status'] == true) {
         responseModel = ResponseModel(
-            true, response.body['message'] ?? " removeCoins success");
+            true, response.body['message'] ?? " removeCashBackMoney success");
       } else {
-        responseModel = ResponseModel(
-            false, response.body['error'] ?? "Error while removeCoins user");
+        responseModel = ResponseModel(false,
+            response.body['error'] ?? "Error while removeCashBackMoney user");
       }
     } catch (e) {
-      log('ERROR AT removeCoins(): $e');
-      responseModel = ResponseModel(false, "Error while removeCoins user $e");
+      log('ERROR AT removeCashBackMoney(): $e');
+      responseModel =
+          ResponseModel(false, "Error while removeCashBackMoney user $e");
     }
 
     isLoading = false;

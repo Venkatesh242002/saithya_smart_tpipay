@@ -220,8 +220,8 @@ class AppConstants {
   static const String postPayOrderWalled = "api/pay-order";
   static const String getOrder = "api/orders";
   static const String postPaymentStatus = "api/order/payment-status";
-  static const String postApplyCoins = "api/checkout/apply-coins";
-  static const String postRemoveCoins = "api/checkout/remove-coins";
+  static const String postApplyCashBackMoney = "/api/checkout/apply-cashback";
+  static const String postRemoveCashBackMoney = "/api/checkout/remove-cashback";
 
   //Dynamic QR
   static const String postDynamicQR = "api/tpipay/paymentOrder";
