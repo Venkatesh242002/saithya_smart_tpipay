@@ -68,7 +68,7 @@ class AddToCardButton extends StatelessWidget {
                             ),
                         children: [
                           TextSpan(
-                            text: "In Card",
+                            text: "In Cart",
                           ),
                         ],
                       ),
