@@ -42,6 +42,12 @@ class _WalletCreatePinScreenState extends State<WalletCreatePinScreen> {
   void initState() {
     super.initState();
     log("firstTimeSetPin : ${widget.firstTimeSetPin}");
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final walletController = Get.find<WalletController>();
+      walletController.createWalletPin = "";
+      walletController.createWalletPinConfirm = "";
+      walletController.update();
+    });
   }
 
   @override

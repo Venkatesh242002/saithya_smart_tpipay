@@ -63,10 +63,12 @@ class AuthRepo {
       await apiClient.postData(AppConstants.logoutUri, "postLogout", "");
 
   Future<Response> postDeleteAccount({required FormData data}) async =>
-      await apiClient.postData(AppConstants.postDeleteAccount, "postDeleteAccount", data);
+      await apiClient.postData(
+          AppConstants.postDeleteAccount, "postDeleteAccount", data);
 
   Future<Response> postUpdateConsent({required FormData data}) async =>
-      await apiClient.postData(AppConstants.postUpdateConsent, "postUpdateConsent", data);
+      await apiClient.postData(
+          AppConstants.postUpdateConsent, "postUpdateConsent", data);
 
   Future<Response> postUpdateProfile({required FormData data}) async =>
       await apiClient.postData(
@@ -79,6 +81,7 @@ class AuthRepo {
   Future<bool> saveUserToken(String token) async {
     apiClient.token = token;
     apiClient.updateHeader(token);
+    log("token is save ${apiClient.token}");
     return await sharedPreferences.setString(AppConstants.token, token);
   }
 

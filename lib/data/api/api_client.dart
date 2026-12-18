@@ -697,14 +697,18 @@ class ApiClient extends GetConnect implements GetxService {
   }) async {
     try {
       final requestUri = _normalizeUri(uri);
+      final effectiveHeaders = headers ?? _mainHeaders;
+
       _logRequest('POST', uri, name, query: query, body: body);
+      log('Headers: $effectiveHeaders', name: name);
+      log('Authorization: ${effectiveHeaders?['Authorization']}', name: name);
 
       var response = await post(
         requestUri,
         body,
         query: query,
         contentType: contentType,
-        headers: headers ?? _mainHeaders,
+        headers: effectiveHeaders,
         decoder: decoder,
         uploadProgress: uploadProgress,
       );
@@ -717,7 +721,6 @@ class ApiClient extends GetConnect implements GetxService {
       return Response(statusCode: 1, statusText: e.toString());
     }
   }
-
   // ---------------------------------------------------------------------------
   // PUT
   // ---------------------------------------------------------------------------

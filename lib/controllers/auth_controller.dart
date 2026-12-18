@@ -29,6 +29,7 @@ class AuthController extends GetxController implements GetxService {
   TextEditingController referralCodeController = TextEditingController();
   TextEditingController birthdayCodeController = TextEditingController();
   String? lastReceivedOtp;
+  String? token;
 
   Future<ResponseModel> generateOtp({required String mobile}) async {
     log('----------- generateOtp Called ----------');
@@ -51,19 +52,21 @@ class AuthController extends GetxController implements GetxService {
         data: FormData(data),
       );
 
-      log("Raw Response: ${response.body}");
+      // log("Raw Response: ${response.body}");
 
       if (response.body is Map && response.body['status'] == true) {
         lastReceivedOtp = response.body['otp']?.toString() ??
             response.body['data']?['debug_otp']?.toString() ??
             response.body['data']?['otp']?.toString();
+
         responseModel = ResponseModel(
             true, response.body['message'] ?? "OTP sent successfully");
       } else {
         String msg = "Error while generating OTP";
         if (response.body is Map && response.body['message'] != null) {
           msg = response.body['message'];
-        } else if (response.statusText != null && response.statusText!.isNotEmpty) {
+        } else if (response.statusText != null &&
+            response.statusText!.isNotEmpty) {
           msg = response.statusText!;
         }
         responseModel = ResponseModel(false, msg);
@@ -176,6 +179,8 @@ class AuthController extends GetxController implements GetxService {
       if (response.body['status'] == true) {
         responseModel = ResponseModel(
             true, response.body['message'] ?? "postVerifyOTP updated");
+        token = response.body['data']?['token']?.toString();
+        authRepo.saveUserToken(token ?? "");
       } else {
         responseModel = ResponseModel(
             false, response.body['error'] ?? "Error while postVerifyOTP user");
@@ -216,18 +221,22 @@ class AuthController extends GetxController implements GetxService {
 
       log("Raw Response: ${response.body}");
 
-      if (response.body != null && (response.body['status'] == true || response.body['success'] == true)) {
+      if (response.body != null &&
+          (response.body['status'] == true ||
+              response.body['success'] == true)) {
         var token = response.body['token'] ?? response.body['data']?['token'];
         if (token != null && token.toString().isNotEmpty) {
           authRepo.saveUserToken(token.toString());
         }
 
         var userData = response.body['user'] ?? response.body['data']?['user'];
-        var otpRequired = response.body['otp_required'] ?? response.body['data']?['otp_required'];
+        var otpRequired = response.body['otp_required'] ??
+            response.body['data']?['otp_required'];
 
         if (userData != null) {
           var verifiedVal = userData['is_verified'];
-          isPhoneNumberVerified = (verifiedVal == 1 || verifiedVal == true || verifiedVal == '1');
+          isPhoneNumberVerified =
+              (verifiedVal == 1 || verifiedVal == true || verifiedVal == '1');
           userPhoneNumber = userData['mobile']?.toString();
         } else if (otpRequired == false && token != null) {
           isPhoneNumberVerified = true;
@@ -289,11 +298,13 @@ class AuthController extends GetxController implements GetxService {
         }
 
         var userData = response.body['user'] ?? response.body['data']?['user'];
-        var otpRequired = response.body['otp_required'] ?? response.body['data']?['otp_required'];
+        var otpRequired = response.body['otp_required'] ??
+            response.body['data']?['otp_required'];
 
         if (userData != null) {
           var verifiedVal = userData['is_verified'];
-          isPhoneNumberVerified = (verifiedVal == 1 || verifiedVal == true || verifiedVal == '1');
+          isPhoneNumberVerified =
+              (verifiedVal == 1 || verifiedVal == true || verifiedVal == '1');
           userPhoneNumber = userData['mobile']?.toString();
         }
 
@@ -327,7 +338,8 @@ class AuthController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> registerVerifyOtp({required String otp, String? phone}) async {
+  Future<ResponseModel> registerVerifyOtp(
+      {required String otp, String? phone}) async {
     log('----------- registerVerifyOtp Called ----------');
 
     ResponseModel responseModel;
@@ -351,7 +363,9 @@ class AuthController extends GetxController implements GetxService {
 
       log("Raw registerVerifyOtp Response: ${response.body}");
 
-      if (response.body != null && (response.body['status'] == true || response.body['success'] == true)) {
+      if (response.body != null &&
+          (response.body['status'] == true ||
+              response.body['success'] == true)) {
         var token = response.body['token'] ?? response.body['data']?['token'];
         if (token != null && token.toString().isNotEmpty) {
           authRepo.saveUserToken(token.toString());
@@ -360,8 +374,8 @@ class AuthController extends GetxController implements GetxService {
         responseModel = ResponseModel(
             true, response.body['message'] ?? "Verification successful");
       } else {
-        responseModel = ResponseModel(
-            false, response.body?['message'] ?? "Error while registerVerifyOtp");
+        responseModel = ResponseModel(false,
+            response.body?['message'] ?? "Error while registerVerifyOtp");
       }
     } catch (e) {
       log('ERROR AT registerVerifyOtp(): $e');
@@ -406,7 +420,8 @@ class AuthController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> deleteAccount({String? pin, String? password, String? reason}) async {
+  Future<ResponseModel> deleteAccount(
+      {String? pin, String? password, String? reason}) async {
     log('----------- deleteAccount Called ----------');
     _isLoading = true;
     update();
@@ -418,7 +433,8 @@ class AuthController extends GetxController implements GetxService {
         if (reason != null && reason.isNotEmpty) "reason": reason,
       };
 
-      Response response = await authRepo.postDeleteAccount(data: FormData(data));
+      Response response =
+          await authRepo.postDeleteAccount(data: FormData(data));
 
       if (response.statusCode == 200 && response.body['status'] == true) {
         responseModel = ResponseModel(
@@ -455,7 +471,8 @@ class AuthController extends GetxController implements GetxService {
         "marketing_consent": consent ? "1" : "0",
       };
 
-      Response response = await authRepo.postUpdateConsent(data: FormData(data));
+      Response response =
+          await authRepo.postUpdateConsent(data: FormData(data));
 
       if (response.statusCode == 200 && response.body['status'] == true) {
         if (userModel != null) {
@@ -495,8 +512,8 @@ class AuthController extends GetxController implements GetxService {
                     ? "Marketing consent enabled. You will receive promotional updates."
                     : "Marketing consent withdrawn. You will not receive promotional messages."));
       } else {
-        responseModel = ResponseModel(
-            false, response.body['message'] ?? "Failed to update consent preferences");
+        responseModel = ResponseModel(false,
+            response.body['message'] ?? "Failed to update consent preferences");
       }
     } catch (e) {
       log("****** Error in updateMarketingConsent() ****** $e",
@@ -571,7 +588,9 @@ class AuthController extends GetxController implements GetxService {
         if (fileName.isEmpty) {
           fileName = 'profile_${DateTime.now().millisecondsSinceEpoch}.jpg';
         }
-        String ext = fileName.contains('.') ? fileName.split('.').last.toLowerCase() : 'jpg';
+        String ext = fileName.contains('.')
+            ? fileName.split('.').last.toLowerCase()
+            : 'jpg';
         String mimeType = 'image/jpeg';
         if (ext == 'png') mimeType = 'image/png';
         if (ext == 'webp') mimeType = 'image/webp';
@@ -589,23 +608,31 @@ class AuthController extends GetxController implements GetxService {
       Response response =
           await authRepo.postUpdateProfile(data: FormData(data));
 
-      if (response.statusCode == 200 && (response.body is! Map || response.body['status'] != false)) {
+      if (response.statusCode == 200 &&
+          (response.body is! Map || response.body['status'] != false)) {
         fetchUserProfile();
 
         responseModel = ResponseModel(
-            true, response.body is Map ? (response.body['message'] ?? "Profile updated successfully") : "Profile updated successfully");
+            true,
+            response.body is Map
+                ? (response.body['message'] ?? "Profile updated successfully")
+                : "Profile updated successfully");
       } else {
         String errorMsg = "Error while updating profile";
         if (response.body is Map) {
-          if (response.body['message'] != null && response.body['message'].toString().isNotEmpty) {
+          if (response.body['message'] != null &&
+              response.body['message'].toString().isNotEmpty) {
             errorMsg = response.body['message'].toString();
-          } else if (response.body['error'] != null && response.body['error'].toString().isNotEmpty) {
+          } else if (response.body['error'] != null &&
+              response.body['error'].toString().isNotEmpty) {
             errorMsg = response.body['error'].toString();
           } else if (response.body['errors'] != null) {
             final errs = response.body['errors'];
             if (errs is Map && errs.isNotEmpty) {
               final first = errs.values.first;
-              errorMsg = first is List && first.isNotEmpty ? first.first.toString() : first.toString();
+              errorMsg = first is List && first.isNotEmpty
+                  ? first.first.toString()
+                  : first.toString();
             }
           }
         } else if (response.statusText != null &&

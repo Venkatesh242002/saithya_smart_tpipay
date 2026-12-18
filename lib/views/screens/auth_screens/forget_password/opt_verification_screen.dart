@@ -8,7 +8,7 @@ import 'package:lekra/controllers/auth_controller.dart';
 import 'package:lekra/controllers/dashboard_controller.dart';
 import 'package:lekra/views/screens/auth_screens/password_update_screen.dart/password_update_screen.dart';
 import 'package:lekra/views/screens/dashboard/dashboard_screen.dart';
-import 'package:lekra/views/screens/dashboard/wallet/wallet_enter_pin_screen/wallet_enter_pin_screen.dart';
+import 'package:lekra/views/screens/dashboard/wallet/create_wallet_pin_screen/wallet_create_pin_screen.dart';
 import 'package:pinput/pinput.dart';
 import '../../../../services/constants.dart';
 import '../../../../services/theme.dart';
@@ -169,9 +169,13 @@ class _OTPVerificationState extends State<OTPVerification> {
           if (widget.isForResetPin) {
             navigate(
                 context: context,
-                page: const WalletEnterPinScreen(
-                  isForResetPin: true,
-                ));
+                page: WalletCreatePinScreen(
+                  isForResetPin: widget.isForResetPin,
+                )
+                // const WalletEnterPinScreen(
+                //   isForResetPin: true,
+                // ),
+                );
             return;
           } else if (widget.isUpdatePassword) {
             navigate(
