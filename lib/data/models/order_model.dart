@@ -1,4 +1,3 @@
-import 'package:lekra/data/models/body/address_model.dart';
 import 'package:lekra/data/models/product_model.dart';
 
 class OrderModel {

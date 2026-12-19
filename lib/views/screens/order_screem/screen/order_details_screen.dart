@@ -31,6 +31,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      Get.find<OrderController>().fetchOrderDetails();
       Get.find<BasicController>().fetchAddressId(
           addressId: Get.find<OrderController>().selectOrder?.addressId);
     });
