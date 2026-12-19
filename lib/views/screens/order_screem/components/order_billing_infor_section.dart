@@ -43,13 +43,14 @@ class OrderBillingInforSection extends StatelessWidget {
               color: greyDark,
             ),
             GetBuilder<BasicController>(builder: (basicController) {
-              final directAddress = orderController.selectOrder?.address?.fullAddress;
+              final directAddress = "";
               final fetchedAddress = basicController.orderAddress?.fullAddress;
-              final displayAddress = (directAddress != null && directAddress.isNotEmpty)
-                  ? directAddress
-                  : ((fetchedAddress != null && fetchedAddress.isNotEmpty)
-                      ? fetchedAddress
-                      : "Delivery address verified on file");
+              final displayAddress =
+                  (directAddress != null && directAddress.isNotEmpty)
+                      ? directAddress
+                      : ((fetchedAddress != null && fetchedAddress.isNotEmpty)
+                          ? fetchedAddress
+                          : "Delivery address verified on file");
 
               return BuildBillingRow(
                 label: "Address :",

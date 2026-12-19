@@ -111,31 +111,30 @@ class OrderController extends GetxController implements GetxService {
       Response response = await orderRepo.fetchOrder();
       orderFilterList.clear();
       orderList.clear();
-      log("row $response");
-      if (response.statusCode == 200 && response.body['status'] == true) {
-        orderList = (response.body["data"] as List)
-            .map((order) => OrderModel.fromJson(order))
-            .toList();
-        orderProductList.clear();
+      orderProductList.clear();
 
-        for (var order in response.body["data"]) {
-          if (order["products"] != null) {
-            orderProductList.addAll(
-              (order["products"] as List)
-                  .map((p) => ProductModel.fromJson(p))
-                  .toList(),
-            );
+      if (response.statusCode == 200 && response.body['status'] == true) {
+        final List rawOrders = (response.body["data"] as List?) ?? [];
+
+        orderList = rawOrders
+            .map((order) =>
+                OrderModel.fromJson(Map<String, dynamic>.from(order)))
+            .toList();
+
+        for (final order in orderList) {
+          if (order.products != null) {
+            orderProductList.addAll(order.products!);
           }
         }
-        orderFilterList.addAll(orderProductList);
+
+        updateOrderStatus(selectedOrderStatus);
+
         responseModel = ResponseModel(
-            true, response.body['message'] ?? " fetchOrder success");
+            true, response.body['message'] ?? "fetchOrder success");
 
         log("orderList length ${orderList.length}");
         log("product length ${orderProductList.length}");
       } else {
-        log("orderList length else ${orderList.length}");
-
         responseModel = ResponseModel(
             false, response.body['error'] ?? "Error while fetchOrder user");
       }
@@ -147,6 +146,13 @@ class OrderController extends GetxController implements GetxService {
     isLoading = false;
     update();
     return responseModel;
+  }
+
+  OrderModel getOrderById(int? orderId) {
+    return orderList.firstWhere(
+      (order) => order.id == orderId,
+      orElse: () => OrderModel(),
+    );
   }
 
   OrderModel? selectOrder;
@@ -176,6 +182,42 @@ class OrderController extends GetxController implements GetxService {
 
     log("Filtered items: ${orderFilterList.length}");
     update();
+  }
+
+  Future<ResponseModel> fetchOrderDetails() async {
+    log('----------- fetchOrderDetails Called ----------');
+
+    ResponseModel responseModel;
+    isLoading = true;
+    update();
+
+    try {
+      Response response = await orderRepo.fetchOrderDetails(orderId: "");
+      orderFilterList.clear();
+      orderList.clear();
+      log("row $response");
+      if (response.statusCode == 200 && response.body['status'] == true) {
+        selectOrder = response.body['data'];
+        responseModel = ResponseModel(
+            true, response.body['message'] ?? " fetchOrderDetails success");
+
+        log("orderList length ${orderList.length}");
+        log("product length ${orderProductList.length}");
+      } else {
+        log("orderList length else ${orderList.length}");
+
+        responseModel = ResponseModel(false,
+            response.body['error'] ?? "Error while fetchOrderDetails user");
+      }
+    } catch (e) {
+      log('ERROR AT fetchOrderDetails(): $e');
+      responseModel =
+          ResponseModel(false, "Error while fetchOrderDetails user $e");
+    }
+
+    isLoading = false;
+    update();
+    return responseModel;
   }
 
   List<ProductModel> orderFilterList = [];

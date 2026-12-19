@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lekra/controllers/dashboard_controller.dart';
 import 'package:lekra/controllers/order_controlller.dart';
+import 'package:lekra/data/models/order_model.dart';
 import 'package:lekra/data/models/product_model.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
@@ -69,25 +70,33 @@ class _OrderScreenState extends State<OrderScreen> {
                           final product = orderController.isLoading
                               ? ProductModel()
                               : orderController.orderFilterList[index];
+                          final OrderModel orderModel = orderController
+                                  .isLoading
+                              ? OrderModel()
+                              : orderController.getOrderById(product.orderId);
+
                           return CustomShimmer(
                             isLoading: orderController.isLoading,
                             child: GestureDetector(
-                                onTap: () {
-                                  if (orderController.isLoading) {
-                                    showToast(
-                                        message: "Please waiting...",
-                                        toastType: ToastType.info);
-                                    return;
-                                  }
-                                  orderController
-                                      .updateSelectOrder(product.orderId);
-                                  navigate(
-                                      context: context,
-                                      page: OrderDetailsScreen(
-                                        productModel: product,
-                                      ));
-                                },
-                                child: OrderContainer(productModel: product)),
+                              onTap: () {
+                                if (orderController.isLoading) {
+                                  showToast(
+                                      message: "Please waiting...",
+                                      toastType: ToastType.info);
+                                  return;
+                                }
+                                orderController
+                                    .updateSelectOrder(product.orderId);
+                                navigate(
+                                  context: context,
+                                  page: OrderDetailsScreen(
+                                    productModel: product,
+                                    orderModel: orderModel,
+                                  ),
+                                );
+                              },
+                              child: OrderContainer(productModel: product),
+                            ),
                           );
                         },
                         separatorBuilder: (context, index) {

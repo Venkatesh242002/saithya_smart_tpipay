@@ -101,13 +101,21 @@ class ProductModel {
         status: json["status"]?.toString(),
         videoUrl: json["video_url"]?.toString(),
         youtubeUrl: json["youtube_url"]?.toString() ??
-            (json["social_links"] is Map ? json["social_links"]["youtube"]?.toString() : null),
+            (json["social_links"] is Map
+                ? json["social_links"]["youtube"]?.toString()
+                : null),
         instagramUrl: json["instagram_url"]?.toString() ??
-            (json["social_links"] is Map ? json["social_links"]["instagram"]?.toString() : null),
+            (json["social_links"] is Map
+                ? json["social_links"]["instagram"]?.toString()
+                : null),
         facebookUrl: json["facebook_url"]?.toString() ??
-            (json["social_links"] is Map ? json["social_links"]["facebook"]?.toString() : null),
+            (json["social_links"] is Map
+                ? json["social_links"]["facebook"]?.toString()
+                : null),
         whatsappUrl: json["whatsapp_url"]?.toString() ??
-            (json["social_links"] is Map ? json["social_links"]["whatsapp"]?.toString() : null),
+            (json["social_links"] is Map
+                ? json["social_links"]["whatsapp"]?.toString()
+                : null),
         socialLinks: (json["social_links"] is Map)
             ? Map<String, dynamic>.from(json["social_links"])
             : null,
@@ -127,12 +135,20 @@ class ProductModel {
         createdAt: json["created_at"] == null
             ? null
             : DateTime.tryParse(json["created_at"].toString()),
-        distanceKm: json["distance_km"] != null ? double.tryParse(json["distance_km"].toString()) : null,
-        isNearby: json["is_nearby"] is bool ? json["is_nearby"] : (json["is_nearby"] == 1 || json["is_nearby"] == '1'),
-        canDeliver: json["can_deliver"] is bool ? json["can_deliver"] : (json["can_deliver"] == 1 || json["can_deliver"] == '1'),
+        distanceKm: json["distance_km"] != null
+            ? double.tryParse(json["distance_km"].toString())
+            : null,
+        isNearby: json["is_nearby"] is bool
+            ? json["is_nearby"]
+            : (json["is_nearby"] == 1 || json["is_nearby"] == '1'),
+        canDeliver: json["can_deliver"] is bool
+            ? json["can_deliver"]
+            : (json["can_deliver"] == 1 || json["can_deliver"] == '1'),
         deliveryType: json["delivery_type"]?.toString(),
         deliveryTime: json["delivery_time"]?.toString(),
-        deliveryCharge: json["delivery_charge"] != null ? double.tryParse(json["delivery_charge"].toString()) : null,
+        deliveryCharge: json["delivery_charge"] != null
+            ? double.tryParse(json["delivery_charge"].toString())
+            : null,
         vendorName: json["vendor_name"]?.toString(),
         vendorPincode: json["vendor_pincode"]?.toString(),
       );
