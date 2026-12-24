@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lekra/data/models/order_model.dart';
 import 'package:lekra/data/models/product_model.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/date_formatters_and_converters.dart';
@@ -8,9 +9,11 @@ import 'package:lekra/views/screens/widget/order_status_container.dart';
 
 class OrderContainer extends StatelessWidget {
   final ProductModel productModel;
+  final OrderModel orderModel;
   const OrderContainer({
     super.key,
     required this.productModel,
+    required this.orderModel,
   });
 
   @override
@@ -69,7 +72,7 @@ class OrderContainer extends StatelessWidget {
                   height: 4,
                 ),
                 Text(
-                  "Order ID: #${productModel.orderId ?? "11"} ",
+                  "Order ID: #${orderModel.orderNumber ?? "11"} ",
                   style: Helper(context)
                       .textTheme
                       .bodyMedium

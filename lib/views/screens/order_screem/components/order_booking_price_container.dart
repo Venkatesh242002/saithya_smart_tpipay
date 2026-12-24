@@ -64,21 +64,22 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          "#${order.id ?? '-'}",
-                          style: Helper(context).textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                        ),
+                        // Text(
+                        //   "#${order.id ?? '-'}",
+                        //   style: Helper(context).textTheme.bodyMedium?.copyWith(
+                        //         fontWeight: FontWeight.bold,
+                        //         fontSize: 18,
+                        //       ),
+                        // ),
                         if (order.orderNumber != null) ...[
                           const SizedBox(height: 4),
                           Text(
                             order.orderNumber!,
-                            style: const TextStyle(
-                              color: Colors.grey,
-                              fontSize: 11,
-                            ),
+                            style:
+                                Helper(context).textTheme.bodyMedium?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18,
+                                    ),
                           ),
                         ],
                       ],
@@ -99,12 +100,14 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                 context,
                 "Subtotal",
                 order.subtotalFormat,
+                order.subtotal,
               ),
               const SizedBox(height: 10),
               _priceRow(
                 context,
                 "Discount",
                 "- ${order.discountFormat}",
+                order.discount,
                 valueColor: Colors.green,
               ),
               const SizedBox(height: 10),
@@ -112,6 +115,7 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                 context,
                 "Delivery Charge",
                 order.deliveryChargeFormat,
+                order.deliveryCharge,
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
@@ -121,6 +125,7 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                 context,
                 "Total Amount",
                 order.totalPriceFormat,
+                order.totalPrice,
                 isTotal: true,
                 valueColor: AppColors.primaryColor,
               ),
@@ -134,10 +139,15 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
   Widget _priceRow(
     BuildContext context,
     String label,
-    String value, {
+    String value,
+    int? valueWithoutFormat, {
     bool isTotal = false,
     Color? valueColor,
   }) {
+    if (valueWithoutFormat == null || valueWithoutFormat <= 0.00) {
+      return const SizedBox.shrink();
+    }
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

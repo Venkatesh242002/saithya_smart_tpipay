@@ -95,7 +95,10 @@ class _OrderScreenState extends State<OrderScreen> {
                                   ),
                                 );
                               },
-                              child: OrderContainer(productModel: product),
+                              child: OrderContainer(
+                                productModel: product,
+                                orderModel: orderModel,
+                              ),
                             ),
                           );
                         },
