@@ -64,13 +64,6 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        // Text(
-                        //   "#${order.id ?? '-'}",
-                        //   style: Helper(context).textTheme.bodyMedium?.copyWith(
-                        //         fontWeight: FontWeight.bold,
-                        //         fontSize: 18,
-                        //       ),
-                        // ),
                         if (order.orderNumber != null) ...[
                           const SizedBox(height: 4),
                           Text(
@@ -107,6 +100,14 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
                 context,
                 "Discount",
                 "- ${order.discountFormat}",
+                order.discount,
+                valueColor: Colors.green,
+              ),
+              const SizedBox(height: 10),
+              _priceRow(
+                context,
+                "Cashback Discount",
+                "- ${order.cashbackUsedFormat}",
                 order.discount,
                 valueColor: Colors.green,
               ),

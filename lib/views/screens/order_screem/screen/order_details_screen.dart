@@ -14,7 +14,6 @@ import 'package:lekra/views/screens/order_screem/components/order_billing_infor_
 import 'package:lekra/views/screens/order_screem/components/order_booking_price_container.dart';
 import 'package:lekra/views/screens/order_screem/components/order_product_section.dart';
 import 'package:lekra/views/screens/order_screem/components/order_bill_action_button.dart';
-import 'package:lekra/views/screens/order_screem/components/order_status_button.dart';
 import 'package:lekra/views/screens/order_screem/screen/order_status_widget.dart';
 import 'package:lekra/views/screens/widget/custom_appbar/custom_appbar2.dart';
 

@@ -298,6 +298,12 @@ class OrderModel {
 
   String get deliveryChargeFormat =>
       PriceConverter.convertToNumberFormat(deliveryCharge ?? 0);
+
+  String get coinDiscountFormat =>
+      PriceConverter.convertToNumberFormat(coinDiscount ?? 0);
+
+  String get cashbackUsedFormat =>
+      PriceConverter.convertToNumberFormat(cashbackUsed ?? 0);
 }
 
 // =====================================================

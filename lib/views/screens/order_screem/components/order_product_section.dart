@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 import 'package:lekra/controllers/order_controlller.dart';
 import 'package:lekra/data/models/product_model.dart';
 import 'package:lekra/services/constants.dart';
-import 'package:lekra/services/date_formatters_and_converters.dart';
 import 'package:lekra/services/theme.dart';
 import 'package:lekra/views/base/custom_image.dart';
 import 'package:lekra/views/screens/order_screem/screen/order_details_screen.dart';
@@ -134,14 +133,6 @@ class OrderProductSection extends StatelessWidget {
                     style: Helper(context).textTheme.bodyMedium?.copyWith(
                           color: greyDark,
                           fontSize: 12,
-                        ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Order ID: #${product.orderId ?? '-'}',
-                    style: Helper(context).textTheme.bodySmall?.copyWith(
-                          color: greyDark,
-                          fontSize: 11,
                         ),
                   ),
                 ],
