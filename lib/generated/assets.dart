@@ -6,6 +6,10 @@ class Assets {
   /// assets/images/app-logo.png
   static const String imagesAppLogo = "assets/images/app-logo.png";
 
+  /// Assets for imagesApple
+  /// assets/images/apple.png
+  static const String imagesApple = "assets/images/apple.png";
+
   /// Assets for imagesAritelLogo
   /// assets/images/aritel-logo.png
   static const String imagesAritelLogo = "assets/images/aritel-logo.png";
@@ -66,6 +70,10 @@ class Assets {
   /// assets/images/edit-profile-icon.png
   static const String imagesEditProfileIcon = "assets/images/edit-profile-icon.png";
 
+  /// Assets for imagesFacebook
+  /// assets/images/facebook.png
+  static const String imagesFacebook = "assets/images/facebook.png";
+
   /// Assets for imagesFastDemo
   /// assets/images/fast-demo.png
   static const String imagesFastDemo = "assets/images/fast-demo.png";
@@ -98,9 +106,17 @@ class Assets {
   /// assets/images/home-demo.png
   static const String imagesHomeDemo = "assets/images/home-demo.png";
 
+  /// Assets for imagesInstagram
+  /// assets/images/instagram.png
+  static const String imagesInstagram = "assets/images/instagram.png";
+
   /// Assets for imagesJioLogo
   /// assets/images/jio-logo.png
   static const String imagesJioLogo = "assets/images/jio-logo.png";
+
+  /// Assets for imagesLinkedin
+  /// assets/images/linkedin.png
+  static const String imagesLinkedin = "assets/images/linkedin.png";
 
   /// Assets for imagesLocalBgGrey
   /// assets/images/local-bg-grey.png
@@ -198,6 +214,10 @@ class Assets {
   /// assets/images/wallet.png
   static const String imagesWallet = "assets/images/wallet.png";
 
+  /// Assets for imagesWhatsapp
+  /// assets/images/whatsapp.png
+  static const String imagesWhatsapp = "assets/images/whatsapp.png";
+
   /// Assets for imagesYourWonDiscount
   /// assets/images/your_won_discount.png
   static const String imagesYourWonDiscount = "assets/images/your_won_discount.png";
@@ -205,6 +225,10 @@ class Assets {
   /// Assets for imagesYourWonPoint
   /// assets/images/your_Won_Point.png
   static const String imagesYourWonPoint = "assets/images/your_Won_Point.png";
+
+  /// Assets for imagesYoutube
+  /// assets/images/youtube.png
+  static const String imagesYoutube = "assets/images/youtube.png";
 
   /// Assets for svgsAddresssAccount
   /// assets/svgs/addresss_account.png

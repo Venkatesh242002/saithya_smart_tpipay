@@ -16,6 +16,7 @@ import 'package:lekra/views/screens/dashboard/home_screen/components/hot_deals_t
 import 'package:lekra/views/screens/dashboard/home_screen/components/saathiya_pay_bar.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/components/home_referral_card.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/components/customer_delivery_bar.dart';
+import 'package:lekra/views/screens/dashboard/home_screen/components/social_media_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -92,6 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
               HomeBanner(),
               SaathiyaPayBar(),
               HomeReferralCard(),
+              // section of all social media row
+              SocialMediaSection(),
               ExploreCategorySection(),
               HotDealTodaySection(),
               FeaturedSection(),

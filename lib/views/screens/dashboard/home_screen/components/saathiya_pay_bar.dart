@@ -7,27 +7,9 @@ import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/wallet_screen
 import 'package:lekra/views/screens/rewards/screen/rewards_screen/rewards_screen.dart';
 import 'package:lekra/views/screens/spin_wheel/spin_wheel_screen.dart';
 import 'package:lekra/views/screens/subscription_plan/subscription_category/subscription_category_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class SaathiyaPayBar extends StatelessWidget {
   const SaathiyaPayBar({super.key});
-
-  Future<void> _openWhatsApp() async {
-    const String phone = "919876543210";
-    const String message =
-        "Hello Sathiya Pay Support, I need assistance with my account.";
-    final Uri url =
-        Uri.parse("https://wa.me/$phone?text=${Uri.encodeComponent(message)}");
-    try {
-      if (await canLaunchUrl(url)) {
-        await launchUrl(url, mode: LaunchMode.externalApplication);
-      } else {
-        await launchUrl(url, mode: LaunchMode.platformDefault);
-      }
-    } catch (_) {
-      Get.snackbar("Support", "Could not open WhatsApp support.");
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -270,14 +252,6 @@ class SaathiyaPayBar extends StatelessWidget {
                       onTap: () => navigate(
                           context: context,
                           page: const SubscriptionCategoryPlan()),
-                    ),
-                    _buildQuickAction(
-                      context,
-                      icon: Icons.chat_bubble_outline_rounded,
-                      label: "WhatsApp",
-                      badge: "HELP",
-                      badgeColor: const Color(0xFF22C55E),
-                      onTap: _openWhatsApp,
                     ),
                   ],
                 ),
