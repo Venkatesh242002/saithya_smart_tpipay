@@ -254,9 +254,9 @@ class OrderBillPdfService {
 
             _summaryRow('Subtotal', order.subtotal),
             _summaryRow('Discount', order.discount),
-            _summaryRow('Delivery Charge', order.deliveryCharge),
             _summaryRow('Coin Discount', order.coinDiscount),
             _summaryRow('Cashback Used', order.cashbackUsed),
+            _summaryRow('Delivery Charge', order.deliveryCharge),
 
             pw.SizedBox(height: 8),
             pw.Divider(color: PdfColors.grey400),
