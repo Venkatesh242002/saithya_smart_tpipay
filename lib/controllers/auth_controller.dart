@@ -1,6 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:android_play_install_referrer/android_play_install_referrer.dart';
+import 'package:play_install_referrer/play_install_referrer.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:lekra/data/models/response/response_model.dart';
@@ -781,7 +781,7 @@ class AuthController extends GetxController implements GetxService {
   Future<void> checkReferral() async {
     try {
       ReferrerDetails referrerDetails =
-          await AndroidPlayInstallReferrer.installReferrer;
+          await PlayInstallReferrer.installReferrer;
       String? referrerString = referrerDetails.installReferrer;
 
       if (referrerString != null && referrerString.isNotEmpty) {

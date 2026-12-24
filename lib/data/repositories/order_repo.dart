@@ -28,7 +28,7 @@ class OrderRepo {
 
   Future<Response> fetchOrderDetails({required String orderId}) async =>
       await apiClient.getData(
-        "${AppConstants.getOrderDetails}/92",
+        "${AppConstants.getOrderDetails}/$orderId",
         "fetchOrderDetails",
       );
   Future<Response> applyCashBackMoney({required FormData data}) async =>

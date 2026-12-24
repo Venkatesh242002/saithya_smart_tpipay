@@ -7,6 +7,7 @@ import 'package:lekra/controllers/notification_controller.dart';
 import 'package:lekra/controllers/product_controller.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/theme.dart';
+import 'package:lekra/views/screens/dashboard/home_screen/components/app_reviews_section.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/components/explore_category_section.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/components/featured_section.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/components/home_appbar.dart';
@@ -37,7 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
       Get.find<ProductController>().fetchCard();
       Get.find<AuthController>().fetchUserProfile();
       if (Get.isRegistered<NotificationController>()) {
-        Get.find<NotificationController>().fetchNotifications(showLoading: false);
+        Get.find<NotificationController>()
+            .fetchNotifications(showLoading: false);
       }
     });
     _scrollController.addListener(_onScroll);
@@ -77,7 +79,8 @@ class _HomeScreenState extends State<HomeScreen> {
           Get.find<ProductController>().fetchCard();
           Get.find<AuthController>().fetchUserProfile();
           if (Get.isRegistered<NotificationController>()) {
-            Get.find<NotificationController>().fetchNotifications(showLoading: false);
+            Get.find<NotificationController>()
+                .fetchNotifications(showLoading: false);
           }
         },
         child: SingleChildScrollView(
@@ -92,6 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ExploreCategorySection(),
               HotDealTodaySection(),
               FeaturedSection(),
+              AppReviewsSection(),
             ],
           ),
         ),

@@ -3,29 +3,25 @@ allprojects {
         google()
         mavenCentral()
     }
-    
 }
 
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory
         .dir("../../build")
         .get()
+
 rootProject.layout.buildDirectory.value(newBuildDir)
 
 subprojects {
-    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+    val newSubprojectBuildDir: Directory =
+        newBuildDir.dir(project.name)
+
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 
+// Important: Keep this as a separate block.
 subprojects {
     project.evaluationDependsOn(":app")
-    configurations.all {
-        resolutionStrategy.eachDependency {
-            if (requested.group == "org.jetbrains.kotlin") {
-                useVersion("2.1.0")
-            }
-        }
-    }
 }
 
 tasks.register<Delete>("clean") {

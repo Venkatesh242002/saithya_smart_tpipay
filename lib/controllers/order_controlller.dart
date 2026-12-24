@@ -194,8 +194,7 @@ class OrderController extends GetxController implements GetxService {
     try {
       Response response = await orderRepo.fetchOrderDetails(
           orderId: selectOrder?.orderNumber ?? "");
-      orderFilterList.clear();
-      orderList.clear();
+
       log("row $response");
       if (response.statusCode == 200 && response.body['status'] == true) {
         selectOrder = response.body['data'];

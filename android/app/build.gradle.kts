@@ -3,12 +3,14 @@ import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
-    // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
-    // END: FlutterFire Configuration
+
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+
+    // Apply Flutter after Android and Kotlin.
     id("dev.flutter.flutter-gradle-plugin")
+
+    // Apply Google Services last.
+    id("com.google.gms.google-services")
 }
 
 val keystoreProperties = Properties()
@@ -19,7 +21,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.saithya"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     signingConfigs {
