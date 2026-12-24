@@ -187,36 +187,88 @@ class OrderController extends GetxController implements GetxService {
   Future<ResponseModel> fetchOrderDetails() async {
     log('----------- fetchOrderDetails Called ----------');
 
-    ResponseModel responseModel;
+    late ResponseModel responseModel;
+
     isLoading = true;
     update();
 
     try {
-      Response response = await orderRepo.fetchOrderDetails(
-          orderId: selectOrder?.orderNumber ?? "");
+      final orderNumber = selectOrder?.orderNumber ?? '';
 
-      log("row $response");
-      if (response.statusCode == 200 && response.body['status'] == true) {
-        selectOrder = response.body['data'];
+      if (orderNumber.isEmpty) {
         responseModel = ResponseModel(
-            true, response.body['message'] ?? " fetchOrderDetails success");
-
-        log("orderList length ${orderList.length}");
-        log("product length ${orderProductList.length}");
+          false,
+          'Order number not found',
+        );
       } else {
-        log("orderList length else ${orderList.length}");
+        final Response response = await orderRepo.fetchOrderDetails(
+          orderId: orderNumber,
+        );
 
-        responseModel = ResponseModel(false,
-            response.body['error'] ?? "Error while fetchOrderDetails user");
+        log('[fetchOrderDetails] Status: ${response.statusCode}');
+        log('[fetchOrderDetails] Body: ${response.body}');
+
+        final body = response.body;
+
+        if (response.statusCode == 200 &&
+            body is Map &&
+            body['status'] == true) {
+          final data = body['data'];
+
+          if (data is Map) {
+            // Convert API JSON into OrderModel
+            selectOrder = OrderModel.fromJson(
+              Map<String, dynamic>.from(data),
+            );
+
+            responseModel = ResponseModel(
+              true,
+              body['message']?.toString() ??
+                  'Order details fetched successfully',
+            );
+
+            log('========== ORDER DETAILS SUCCESS ==========');
+            log('Order ID: ${selectOrder?.id}');
+            log('Order Number: ${selectOrder?.orderNumber}');
+            log('Order Status: ${selectOrder?.status}');
+            log('Payment Status: ${selectOrder?.paymentStatus}');
+            log('Total Price: ${selectOrder?.totalPrice}');
+            log('Products: ${selectOrder?.products?.length}');
+            log('============================================');
+          } else {
+            responseModel = ResponseModel(
+              false,
+              'Invalid order details response',
+            );
+          }
+        } else {
+          responseModel = ResponseModel(
+            false,
+            body is Map
+                ? (body['message'] ??
+                        body['error'] ??
+                        'Unable to fetch order details')
+                    .toString()
+                : 'Unable to fetch order details',
+          );
+        }
       }
-    } catch (e) {
-      log('ERROR AT fetchOrderDetails(): $e');
-      responseModel =
-          ResponseModel(false, "Error while fetchOrderDetails user $e");
+    } catch (e, stackTrace) {
+      log(
+        'ERROR AT fetchOrderDetails(): $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+      responseModel = ResponseModel(
+        false,
+        'Error while fetching order details: $e',
+      );
+    } finally {
+      isLoading = false;
+      update();
     }
 
-    isLoading = false;
-    update();
     return responseModel;
   }
 

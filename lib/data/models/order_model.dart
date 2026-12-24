@@ -282,7 +282,8 @@ class OrderModel {
         "delivery_tracking": deliveryTracking?.toJson(),
       };
 
-  // ---------------- AMOUNT FORMATS ----------------
+// Add inside OrderModel
+
   String get subtotalFormat =>
       PriceConverter.convertToNumberFormat(subtotal ?? 0);
 

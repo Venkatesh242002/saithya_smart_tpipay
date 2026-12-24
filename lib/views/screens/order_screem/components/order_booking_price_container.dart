@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'package:lekra/controllers/order_controlller.dart';
 import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/date_formatters_and_converters.dart';
-import 'package:lekra/services/theme.dart' as Colors;
+import 'package:lekra/services/theme.dart' as AppColors;
 import 'package:lekra/services/theme.dart';
 import 'package:lekra/views/screens/order_screem/screen/order_details_screen.dart';
 
@@ -17,120 +18,148 @@ class OrderBookingPriceDetailsContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OrderController>(builder: (orderController) {
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.greyBorder),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 5,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      DateFormatters().dateTime.format(
-                          orderController.selectOrder?.createdAt?.toLocal() ??
-                              DateTime.now()),
-                      style: Helper(context).textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.secondaryColor,
-                          ),
-                    ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text("Order ID",
-                        style: Helper(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: grey, fontSize: 12)),
-                    const SizedBox(height: 4),
-                    Text("#${orderController.selectOrder?.id ?? "11"}",
-                        style: Helper(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold, fontSize: 18)),
-                  ],
-                ),
-                // OrderStatusContainer(productModel: widget.productModel)
-              ],
-            ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 10),
-              child: Divider(
-                color: grey,
+    return GetBuilder<OrderController>(
+      builder: (controller) {
+        final order = controller.selectOrder ?? widget.orderModel;
+
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: greyBorder),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 5,
+                offset: const Offset(0, 2),
               ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Subtotal",
-                    style: Helper(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: greyDark, fontSize: 14)),
-                Text(
-                  PriceConverter.convertToNumberFormat(
-                      orderController.selectOrder?.subtotal ?? 0.0),
-                  style: Helper(context).textTheme.bodyLarge?.copyWith(
-                      color: primaryColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          DateFormatters().dateTime.format(
+                                order.createdAt?.toLocal() ?? DateTime.now(),
+                              ),
+                          style: Helper(context).textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.secondaryColor,
+                              ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          "Order ID",
+                          style: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          "#${order.id ?? '-'}",
+                          style: Helper(context).textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                        ),
+                        if (order.orderNumber != null) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            order.orderNumber!,
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.receipt_long_outlined,
+                    color: AppColors.primaryColor,
+                    size: 30,
+                  ),
+                ],
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 14),
+                child: Divider(color: grey),
+              ),
+              _priceRow(
+                context,
+                "Subtotal",
+                order.subtotalFormat,
+              ),
+              const SizedBox(height: 10),
+              _priceRow(
+                context,
+                "Discount",
+                "- ${order.discountFormat}",
+                valueColor: Colors.green,
+              ),
+              const SizedBox(height: 10),
+              _priceRow(
+                context,
+                "Delivery Charge",
+                order.deliveryChargeFormat,
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Divider(color: grey),
+              ),
+              _priceRow(
+                context,
+                "Total Amount",
+                order.totalPriceFormat,
+                isTotal: true,
+                valueColor: AppColors.primaryColor,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _priceRow(
+    BuildContext context,
+    String label,
+    String value, {
+    bool isTotal = false,
+    Color? valueColor,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: Helper(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: isTotal ? 15 : 13,
+                  fontWeight: isTotal ? FontWeight.bold : FontWeight.w500,
+                  color: isTotal ? Colors.black : greyDark,
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("discount",
-                    style: Helper(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: greyDark, fontSize: 14)),
-                Text(
-                  PriceConverter.convertToNumberFormat(
-                      orderController.selectOrder?.discount ?? 0.0),
-                  style: Helper(context).textTheme.bodyLarge?.copyWith(
-                      color: primaryColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("Total",
-                    style: Helper(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontWeight: FontWeight.bold, fontSize: 14)),
-                Text(
-                  PriceConverter.convertToNumberFormat(
-                      orderController.selectOrder?.totalPrice ?? 0.0),
-                  style: Helper(context).textTheme.bodyLarge?.copyWith(
-                      color: primaryColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
-      );
-    });
+        Text(
+          value,
+          style: Helper(context).textTheme.bodyLarge?.copyWith(
+                color: valueColor ?? Colors.black87,
+                fontWeight: FontWeight.bold,
+                fontSize: isTotal ? 19 : 14,
+              ),
+        ),
+      ],
+    );
   }
 }
