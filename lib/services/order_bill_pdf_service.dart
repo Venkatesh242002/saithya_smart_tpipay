@@ -147,7 +147,6 @@ class OrderBillPdfService {
             pw.SizedBox(height: 10),
 
             _infoRow('Order Number', order.orderNumber ?? '-'),
-            _infoRow('Order ID', '#${order.id ?? '-'}'),
             _infoRow('Order Date', _date(order)),
             _infoRow(
               'Order Status',
@@ -388,6 +387,11 @@ class OrderBillPdfService {
   }
 
   static pw.Widget _summaryRow(String label, dynamic amount) {
+    if (double.tryParse(amount.toString()) == null ||
+        (double.tryParse(amount.toString()) ?? 0.0) <= 0.00) {
+      return pw.SizedBox.shrink();
+    }
+
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(vertical: 5),
       child: pw.Row(
