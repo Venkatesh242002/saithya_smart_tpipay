@@ -6,10 +6,6 @@ class Assets {
   /// assets/images/app-logo.png
   static const String imagesAppLogo = "assets/images/app-logo.png";
 
-  /// Assets for imagesApple
-  /// assets/images/apple.png
-  static const String imagesApple = "assets/images/apple.png";
-
   /// Assets for imagesAritelLogo
   /// assets/images/aritel-logo.png
   static const String imagesAritelLogo = "assets/images/aritel-logo.png";
@@ -229,6 +225,10 @@ class Assets {
   /// Assets for imagesYoutube
   /// assets/images/youtube.png
   static const String imagesYoutube = "assets/images/youtube.png";
+
+  /// Assets for svgsAccountCircle
+  /// assets/svgs/account-circle.svg
+  static const String svgsAccountCircle = "assets/svgs/account-circle.svg";
 
   /// Assets for svgsAddresssAccount
   /// assets/svgs/addresss_account.png

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lekra/services/constants.dart';
 import 'package:lekra/services/lanch_helper.dart';
 import 'package:lekra/views/base/custom_image.dart';
 
@@ -14,6 +15,14 @@ class SocialMediaSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final socialItems = [
+      _SocialItem(
+        title: 'WhatsApp',
+        image: Assets.imagesWhatsapp,
+        onTap: () => LaunchHelper.launchWhatsApp(
+            phone: "9876543210",
+            message:
+                "Hello Sathiya Pay Support, I need assistance with my account."),
+      ),
       _SocialItem(
         title: 'Instagram',
         image: Assets.imagesInstagram,
@@ -42,36 +51,27 @@ class SocialMediaSection extends StatelessWidget {
           Uri.parse(linkedIn),
         ),
       ),
-      _SocialItem(
-        title: 'WhatsApp',
-        image: Assets.imagesWhatsapp,
-        onTap: () => LaunchHelper.launchWhatsApp(
-            phone: "9876543210",
-            message:
-                "Hello Sathiya Pay Support, I need assistance with my account."),
-      ),
     ];
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      // padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.grey.shade200,
-        ),
-      ),
+          // color: Colors.white,
+          // borderRadius: BorderRadius.circular(14),
+          // border: Border.all(
+          //   color: Colors.grey.shade200,
+          // ),
+          ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Follow Us',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF222222),
-            ),
+            style: Helper(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 24,
+                ),
           ),
           const SizedBox(height: 5),
           Text(

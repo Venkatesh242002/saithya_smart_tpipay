@@ -120,8 +120,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               controller, 2, "Order", Assets.svgsShopping),
                           buildItem(
                               controller, 3, "Referral", Assets.svgsReferral),
-                          buildItem(
-                              controller, 4, "Account", Assets.svgsProfile),
+                          buildItem(controller, 4, "Account",
+                              Assets.svgsAccountCircle),
                         ],
                       ),
                     );

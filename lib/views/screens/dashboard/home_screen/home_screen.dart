@@ -93,9 +93,10 @@ class _HomeScreenState extends State<HomeScreen> {
               HomeBanner(),
               SaathiyaPayBar(),
               HomeReferralCard(),
+
+              ExploreCategorySection(),
               // section of all social media row
               SocialMediaSection(),
-              ExploreCategorySection(),
               HotDealTodaySection(),
               FeaturedSection(),
               AppReviewsSection(),
