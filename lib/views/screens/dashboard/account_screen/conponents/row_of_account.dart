@@ -587,6 +587,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Edit Profile",
     subTitle: "Personal details & photo",
     icon: Assets.svgsPersonAccount,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF2563EB).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.person_outline_rounded,
+          size: 20, color: Color(0xFF2563EB)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const ProfileEditScreen());
     },
@@ -595,6 +606,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Saved Addresses",
     subTitle: "Manage your saved Address",
     icon: Assets.svgsAddresssAccount,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF0891B2).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.location_on_outlined,
+          size: 20, color: Color(0xFF0891B2)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const AddressScreen());
     },
@@ -604,12 +626,24 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     subTitle: "Create your seller account for app",
     icon: Assets.svgsShopping,
     isSvgIcon: true,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.storefront_outlined,
+          size: 20, color: Color(0xFFEA580C)),
+    ),
     onTap: (context) async {
       final user = Get.find<AuthController>().userModel;
       String targetUrl = AppConstants.vendorRegisterUrl;
 
       if (user != null) {
         final params = <String, String>{};
+
         if (user.fullName.isNotEmpty) {
           params['name'] = user.fullName;
         }
@@ -622,6 +656,7 @@ List<RowOfAccountModel> rowOfAccountModelList = [
         if (user.referralCode != null && user.referralCode!.isNotEmpty) {
           params['ref'] = user.referralCode!;
         }
+
         if (params.isNotEmpty) {
           final uri = Uri.parse(targetUrl);
           final newQuery = Map<String, dynamic>.from(uri.queryParameters)
@@ -633,7 +668,7 @@ List<RowOfAccountModel> rowOfAccountModelList = [
       final Uri url = Uri.parse(targetUrl);
 
       try {
-        bool launched = await launchUrl(
+        final launched = await launchUrl(
           url,
           mode: LaunchMode.externalApplication,
         );
@@ -651,6 +686,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Select Language",
     subTitle: "Choose app language (English / हिन्दी)",
     icon: Assets.svgsTermsPolicies,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF7C3AED).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.language_rounded,
+          size: 20, color: Color(0xFF7C3AED)),
+    ),
     onTap: (context) {
       _showLanguageBottomSheet(context);
     },
@@ -660,6 +706,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     subTitle: "Manage order, wallet and push alerts",
     icon: Assets.svgsNotification,
     isSvgIcon: true,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFD97706).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.notifications_none_rounded,
+          size: 20, color: Color(0xFFD97706)),
+    ),
     onTap: (context) {
       _showNotificationBottomSheet(context);
     },
@@ -668,14 +725,36 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Rewards",
     subTitle: "Gain your exclusive rewards",
     icon: Assets.svgsReward,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFCA8A04).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.card_giftcard_rounded,
+          size: 20, color: Color(0xFFCA8A04)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const RewardsScreen());
     },
   ),
   RowOfAccountModel(
-    title: "Membership Subscription ",
+    title: "Membership Subscription",
     subTitle: "Apply for premium membership",
     icon: Assets.svgsMembershipSubscription,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF9333EA).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.workspace_premium_outlined,
+          size: 20, color: Color(0xFF9333EA)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const SubscriptionCategoryPlan());
     },
@@ -685,22 +764,35 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     subTitle: "Reset login password or wallet PIN via OTP",
     icon: Assets.svgsUpdatePassword,
     isSvgIcon: true,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF0D9488).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.lock_reset_rounded,
+          size: 20, color: Color(0xFF0D9488)),
+    ),
     onTap: (context) {
       _showPasswordPinResetBottomSheet(context);
     },
   ),
-  // RowOfAccountModel(
-  //   title: "Update wallet Password",
-  //   subTitle: "Reset wallet PIN via OTP verification",
-  //   icon: Assets.svgsWalletPassword,
-  //   isSvgIcon: true,
-  //   onTap: (context) {
-  //     _showPasswordPinResetBottomSheet(context);
-  //   },
-  // ),
   RowOfAccountModel(
     title: "Help & Support",
     icon: Assets.svgsHelpSupport,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF0284C7).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.support_agent_rounded,
+          size: 20, color: Color(0xFF0284C7)),
+    ),
     onTap: (context) {
       navigate(context: context, page: HelpAndSupport());
     },
@@ -710,6 +802,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     subTitle: "DPDP personal data protection & privacy charter",
     icon: Assets.svgsPrivacyCenter,
     isSvgIcon: true,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF059669).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.privacy_tip_outlined,
+          size: 20, color: Color(0xFF059669)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const PrivacyCenterScreen());
     },
@@ -718,6 +821,17 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Terms And Conditions",
     subTitle: "Platform rules, memberships & legal terms",
     icon: Assets.svgsTermsPolicies,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFF475569).withValues(alpha: 0.1),
+      ),
+      child: const Icon(Icons.description_outlined,
+          size: 20, color: Color(0xFF475569)),
+    ),
     onTap: (context) {
       navigate(context: context, page: const TermsAndConditionScreen());
     },
@@ -783,12 +897,26 @@ List<RowOfAccountModel> rowOfAccountModelList = [
     title: "Log out",
     subTitle: "Safely sign out from this device",
     icon: Assets.svgsLogout,
+    customLeading: Container(
+      height: 40,
+      width: 40,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFEA580C).withValues(alpha: 0.1),
+      ),
+      child:
+          const Icon(Icons.logout_rounded, size: 20, color: Color(0xFFEA580C)),
+    ),
     onTap: (context) {
       Get.find<AuthController>().logout().then((value) {
         if (value.isSuccess) {
           showToast(message: value.message, typeCheck: value.isSuccess);
           navigate(
-              context: context, page: const LoginScreen(), isRemoveUntil: true);
+            context: context,
+            page: const LoginScreen(),
+            isRemoveUntil: true,
+          );
         } else {
           showToast(message: value.message, typeCheck: value.isSuccess);
         }
@@ -798,7 +926,6 @@ List<RowOfAccountModel> rowOfAccountModelList = [
   RowOfAccountModel(
     title: "Delete Account",
     subTitle: "Permanently delete account and erase data",
-    icon: Assets.svgsLogout,
     titleColor: const Color(0xFFDC2626),
     customLeading: Container(
       height: 40,

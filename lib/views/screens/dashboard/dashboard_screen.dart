@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+
 import 'package:lekra/views/screens/dashboard/account_screen/account_screen.dart';
 import 'package:lekra/views/screens/dashboard/home_screen/home_screen.dart';
 import 'package:lekra/views/screens/dashboard/referral/referral_screen/referral_screen.dart';
@@ -9,7 +9,6 @@ import 'package:lekra/views/screens/dashboard/wallet/wallet_screen/wallet_screen
 import 'package:lekra/views/screens/order_screem/screen/order_screen.dart';
 
 import '../../../controllers/dashboard_controller.dart';
-import '../../../generated/assets.dart';
 import '../../../services/theme.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -20,112 +19,156 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
+  static const List<Widget> _screens = [
+    HomeScreen(),
+    WalletScreen(),
+    OrderScreen(),
+    ReferralScreen(),
+    AccountScreen(),
+  ];
+
+  Future<void> _handleBack(BuildContext context) async {
+    final controller = Get.find<DashBoardController>();
+
+    // Return to Home when another tab is active.
+    if (controller.dashPage != 0) {
+      controller.dashPage = 0;
+      controller.update();
+      return;
+    }
+
+    // Confirm before exiting the application.
+    final shouldExit = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Exit App'),
+          content: const Text('Do you want to exit the app?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop(false);
+              },
+              child: const Text('No'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop(true);
+              },
+              child: const Text('Yes'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldExit == true && context.mounted) {
+      SystemNavigator.pop();
+    }
+  }
+
+  void _onTabSelected(
+    DashBoardController controller,
+    int index,
+  ) {
+    if (controller.dashPage == index) return;
+
+    controller.dashPage = index;
+    controller.update();
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-        final dashController = Get.find<DashBoardController>();
-
-        // If user is on any other tab (Wallet, Order, Referral, Account),
-        // pressing Back returns smoothly to Home without closing the app.
-        if (dashController.dashPage != 0) {
-          dashController.dashPage = 0;
-          dashController.update();
-          return;
-        }
-
-        // When already on Home, prompt user before exiting
-        final shouldExit = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Exit App'),
-            content: const Text('Do you want to exit the app?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('No'),
-              ),
-              TextButton(
-                onPressed: () =>
-                    Navigator.of(context).pop(true), // Returns true
-                child: const Text('Yes'),
-              ),
-            ],
-          ),
-        );
-
-        if (shouldExit == true) {
-          // Close the app
-          if (context.mounted) {
-            SystemNavigator.pop();
-          }
-        }
+        await _handleBack(context);
       },
       child: Scaffold(
         body: GetBuilder<DashBoardController>(
-          builder: (DashBoardController controller) {
-            return [
-              const HomeScreen(),
-              const WalletScreen(),
-              const OrderScreen(),
-              const ReferralScreen(),
-              const AccountScreen(),
-            ][controller.dashPage];
+          builder: (controller) {
+            final index = controller.dashPage >= 0 &&
+                    controller.dashPage < _screens.length
+                ? controller.dashPage
+                : 0;
+
+            return IndexedStack(
+              index: index,
+              children: _screens,
+            );
           },
         ),
         bottomNavigationBar: GetBuilder<DashBoardController>(
           builder: (controller) {
+            final selectedIndex = controller.dashPage >= 0 &&
+                    controller.dashPage < _screens.length
+                ? controller.dashPage
+                : 0;
+
             return SafeArea(
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: backgroundLight,
-                  border: Border(
-                    top: BorderSide(color: Colors.grey.shade200),
+              top: false,
+              child: NavigationBarTheme(
+                data: NavigationBarThemeData(
+                  iconTheme: WidgetStateProperty.resolveWith<IconThemeData>(
+                    (states) {
+                      final isSelected = states.contains(WidgetState.selected);
+
+                      return IconThemeData(
+                        size: 23,
+                        color: isSelected ? primaryColor : Colors.black54,
+                      );
+                    },
+                  ),
+                  labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>(
+                    (states) {
+                      final isSelected = states.contains(WidgetState.selected);
+
+                      return TextStyle(
+                        fontSize: 11,
+                        fontWeight:
+                            isSelected ? FontWeight.w600 : FontWeight.w500,
+                        color: isSelected ? primaryColor : Colors.black54,
+                      );
+                    },
                   ),
                 ),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Each item approx width
-                    const itemWidth = 80.0; // adjust if needed
-                    final needScroll = 5 * itemWidth > constraints.maxWidth;
-
-                    if (!needScroll) {
-                      // ⭐ Items fit → use Row expanded
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          buildItem(controller, 0, "Home", Assets.svgsHome),
-                          buildItem(controller, 1, "Wallet", Assets.svgsWallet),
-                          buildItem(
-                              controller, 2, "Order", Assets.svgsShopping),
-                          buildItem(
-                              controller, 3, "Referral", Assets.svgsReferral),
-                          buildItem(
-                              controller, 4, "Account", Assets.svgsProfile),
-                        ],
-                      );
-                    }
-
-                    // ⭐ Overflow → enable horizontal scroll
-                    return SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          buildItem(controller, 0, "Home", Assets.svgsHome),
-                          buildItem(controller, 1, "Wallet", Assets.svgsWallet),
-                          buildItem(
-                              controller, 2, "Order", Assets.svgsShopping),
-                          buildItem(
-                              controller, 3, "Referral", Assets.svgsReferral),
-                          buildItem(controller, 4, "Account",
-                              Assets.svgsAccountCircle),
-                        ],
-                      ),
-                    );
+                child: NavigationBar(
+                  height: 68,
+                  backgroundColor: backgroundLight,
+                  indicatorColor: primaryColor.withValues(alpha: 0.12),
+                  selectedIndex: selectedIndex,
+                  onDestinationSelected: (index) {
+                    _onTabSelected(controller, index);
                   },
+                  labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.account_balance_wallet_outlined),
+                      selectedIcon: Icon(Icons.account_balance_wallet_rounded),
+                      label: 'Wallet',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.shopping_bag_outlined),
+                      selectedIcon: Icon(Icons.shopping_bag_rounded),
+                      label: 'Orders',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.share_outlined),
+                      selectedIcon: Icon(Icons.share_rounded),
+                      label: 'Referral',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.person_outline_rounded),
+                      selectedIcon: Icon(Icons.person_rounded),
+                      label: 'Account',
+                    ),
+                  ],
                 ),
               ),
             );
@@ -134,67 +177,4 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     );
   }
-}
-
-///
-class BottomNavigationItemWidget extends StatelessWidget {
-  const BottomNavigationItemWidget({
-    super.key,
-    required this.title,
-    required this.icon,
-    this.isActive = false,
-    this.onTap,
-  });
-
-  final String title;
-  final String icon;
-  final bool isActive;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        color: Colors.transparent,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            SvgPicture.asset(
-              icon,
-              width: icon.contains('logout') ? 20 : 24,
-              height: icon.contains('logout') ? 20 : 24,
-              colorFilter: ColorFilter.mode(
-                  isActive ? primaryColor : Colors.black87, BlendMode.srcIn),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    color: isActive ? primaryColor : const Color(0xFF393648),
-                  ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-Widget buildItem(
-    DashBoardController controller, int index, String title, String icon) {
-  return Expanded(
-    child: GestureDetector(
-      onTap: () => controller.dashPage = index,
-      child: BottomNavigationItemWidget(
-        title: title,
-        icon: icon,
-        isActive: controller.dashPage == index,
-      ),
-    ),
-  );
 }
